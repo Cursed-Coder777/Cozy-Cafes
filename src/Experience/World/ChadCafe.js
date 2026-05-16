@@ -277,25 +277,25 @@ export class ChadCafe {
       {
         mesh: intersectObjects["Raycaster_Freecodecamp001"],
         type: "url",
-        url: "https://www.freecodecamp.org/",
-        pairKey: "freecodecamp",
+        url: "",
+        pairKey: "Cursed Coder",
       },
       {
         mesh: intersectObjects["Raycaster_Instagram_Contact"],
         type: "url",
-        url: "https://github.com/andrewwoan/alpha-chads-cozy-cafes",
+        url: "",
         pairKey: "instagram",
       },
       {
         mesh: intersectObjects["Raycaster_Twitter_Contact"],
         type: "url",
-        url: "https://github.com/andrewwoan/alpha-chads-cozy-cafes",
+        url: "",
         pairKey: "twitter",
       },
       {
         mesh: intersectObjects["Raycaster_YouTube_Contact"],
         type: "url",
-        url: "https://youtu.be/rcts2vez3vA",
+        url: "",
         pairKey: "youtube",
       },
     ]);
@@ -470,7 +470,7 @@ export class ChadCafe {
     this.animationAction.play();
   }
 
-  resize() {}
+  resize() { }
 
   update() {
     if (this.freecodecamp) {
