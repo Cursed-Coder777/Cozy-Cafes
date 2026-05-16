@@ -1,0 +1,2100 @@
+.
+├── Blender File
+│   └── Final Blender File.blend
+├── .git
+│   ├── config
+│   ├── description
+│   ├── gk
+│   │   └── config
+│   ├── HEAD
+│   ├── hooks
+│   │   ├── applypatch-msg.sample
+│   │   ├── commit-msg.sample
+│   │   ├── fsmonitor-watchman.sample
+│   │   ├── post-update.sample
+│   │   ├── pre-applypatch.sample
+│   │   ├── pre-commit.sample
+│   │   ├── pre-merge-commit.sample
+│   │   ├── prepare-commit-msg.sample
+│   │   ├── pre-push.sample
+│   │   ├── pre-rebase.sample
+│   │   ├── pre-receive.sample
+│   │   ├── push-to-checkout.sample
+│   │   ├── sendemail-validate.sample
+│   │   └── update.sample
+│   ├── index
+│   ├── info
+│   │   └── exclude
+│   ├── logs
+│   │   ├── HEAD
+│   │   └── refs
+│   │       ├── heads
+│   │       │   └── main
+│   │       └── remotes
+│   │           └── origin
+│   │               └── HEAD
+│   ├── objects
+│   │   ├── info
+│   │   └── pack
+│   │       ├── pack-d4536fedf6a13e31eb30d6f238b15ffe0afbf2c3.idx
+│   │       ├── pack-d4536fedf6a13e31eb30d6f238b15ffe0afbf2c3.pack
+│   │       └── pack-d4536fedf6a13e31eb30d6f238b15ffe0afbf2c3.rev
+│   ├── packed-refs
+│   └── refs
+│       ├── heads
+│       │   └── main
+│       ├── remotes
+│       │   └── origin
+│       │       └── HEAD
+│       └── tags
+├── .gitignore
+├── index.html
+├── LICENSE.md
+├── node_modules
+│   ├── .bin
+│   │   └── vite
+│   ├── events -> .pnpm/events@3.3.0/node_modules/events
+│   ├── gsap -> .pnpm/gsap@3.15.0/node_modules/gsap
+│   ├── howler -> .pnpm/howler@2.2.4/node_modules/howler
+│   ├── lil-gui -> .pnpm/lil-gui@0.21.0/node_modules/lil-gui
+│   ├── .modules.yaml
+│   ├── normalize-wheel -> .pnpm/normalize-wheel@1.0.1/node_modules/normalize-wheel
+│   ├── .pnpm
+│   │   ├── detect-libc@2.1.2
+│   │   │   └── node_modules
+│   │   │       └── detect-libc
+│   │   │           ├── index.d.ts
+│   │   │           ├── lib
+│   │   │           │   ├── detect-libc.js
+│   │   │           │   ├── elf.js
+│   │   │           │   ├── filesystem.js
+│   │   │           │   └── process.js
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           └── README.md
+│   │   ├── events@3.3.0
+│   │   │   └── node_modules
+│   │   │       └── events
+│   │   │           ├── .airtap.yml
+│   │   │           ├── events.js
+│   │   │           ├── .github
+│   │   │           │   └── FUNDING.yml
+│   │   │           ├── History.md
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           ├── Readme.md
+│   │   │           ├── security.md
+│   │   │           ├── tests
+│   │   │           │   ├── add-listeners.js
+│   │   │           │   ├── check-listener-leaks.js
+│   │   │           │   ├── common.js
+│   │   │           │   ├── errors.js
+│   │   │           │   ├── events-list.js
+│   │   │           │   ├── events-once.js
+│   │   │           │   ├── index.js
+│   │   │           │   ├── legacy-compat.js
+│   │   │           │   ├── listener-count.js
+│   │   │           │   ├── listeners.js
+│   │   │           │   ├── listeners-side-effects.js
+│   │   │           │   ├── max-listeners.js
+│   │   │           │   ├── method-names.js
+│   │   │           │   ├── modify-in-emit.js
+│   │   │           │   ├── num-args.js
+│   │   │           │   ├── once.js
+│   │   │           │   ├── prepend.js
+│   │   │           │   ├── remove-all-listeners.js
+│   │   │           │   ├── remove-listeners.js
+│   │   │           │   ├── set-max-listeners-side-effects.js
+│   │   │           │   ├── special-event-names.js
+│   │   │           │   ├── subclass.js
+│   │   │           │   └── symbols.js
+│   │   │           └── .travis.yml
+│   │   ├── fdir@6.5.0_picomatch@4.0.4
+│   │   │   └── node_modules
+│   │   │       ├── fdir
+│   │   │       │   ├── dist
+│   │   │       │   │   ├── index.cjs
+│   │   │       │   │   ├── index.d.cts
+│   │   │       │   │   ├── index.d.mts
+│   │   │       │   │   └── index.mjs
+│   │   │       │   ├── LICENSE
+│   │   │       │   ├── package.json
+│   │   │       │   └── README.md
+│   │   │       └── picomatch -> ../../picomatch@4.0.4/node_modules/picomatch
+│   │   ├── gsap@3.15.0
+│   │   │   └── node_modules
+│   │   │       └── gsap
+│   │   │           ├── all.js
+│   │   │           ├── CSSPlugin.js
+│   │   │           ├── CSSRulePlugin.js
+│   │   │           ├── CustomBounce.js
+│   │   │           ├── CustomEase.js
+│   │   │           ├── CustomWiggle.js
+│   │   │           ├── dist
+│   │   │           │   ├── all.js
+│   │   │           │   ├── CSSRulePlugin.js
+│   │   │           │   ├── CSSRulePlugin.min.js
+│   │   │           │   ├── CSSRulePlugin.min.js.map
+│   │   │           │   ├── CustomBounce.js
+│   │   │           │   ├── CustomBounce.min.js
+│   │   │           │   ├── CustomBounce.min.js.map
+│   │   │           │   ├── CustomEase.js
+│   │   │           │   ├── CustomEase.min.js
+│   │   │           │   ├── CustomEase.min.js.map
+│   │   │           │   ├── CustomWiggle.js
+│   │   │           │   ├── CustomWiggle.min.js
+│   │   │           │   ├── CustomWiggle.min.js.map
+│   │   │           │   ├── Draggable.js
+│   │   │           │   ├── Draggable.min.js
+│   │   │           │   ├── Draggable.min.js.map
+│   │   │           │   ├── DrawSVGPlugin.js
+│   │   │           │   ├── DrawSVGPlugin.min.js
+│   │   │           │   ├── DrawSVGPlugin.min.js.map
+│   │   │           │   ├── EaselPlugin.js
+│   │   │           │   ├── EaselPlugin.min.js
+│   │   │           │   ├── EaselPlugin.min.js.map
+│   │   │           │   ├── EasePack.js
+│   │   │           │   ├── EasePack.min.js
+│   │   │           │   ├── EasePack.min.js.map
+│   │   │           │   ├── Flip.js
+│   │   │           │   ├── Flip.min.js
+│   │   │           │   ├── Flip.min.js.map
+│   │   │           │   ├── gsap.js
+│   │   │           │   ├── gsap.min.js
+│   │   │           │   ├── gsap.min.js.map
+│   │   │           │   ├── GSDevTools.js
+│   │   │           │   ├── GSDevTools.min.js
+│   │   │           │   ├── GSDevTools.min.js.map
+│   │   │           │   ├── InertiaPlugin.js
+│   │   │           │   ├── InertiaPlugin.min.js
+│   │   │           │   ├── InertiaPlugin.min.js.map
+│   │   │           │   ├── MorphSVGPlugin.js
+│   │   │           │   ├── MorphSVGPlugin.min.js
+│   │   │           │   ├── MorphSVGPlugin.min.js.map
+│   │   │           │   ├── MotionPathHelper.js
+│   │   │           │   ├── MotionPathHelper.min.js
+│   │   │           │   ├── MotionPathHelper.min.js.map
+│   │   │           │   ├── MotionPathPlugin.js
+│   │   │           │   ├── MotionPathPlugin.min.js
+│   │   │           │   ├── MotionPathPlugin.min.js.map
+│   │   │           │   ├── Observer.js
+│   │   │           │   ├── Observer.min.js
+│   │   │           │   ├── Observer.min.js.map
+│   │   │           │   ├── Physics2DPlugin.js
+│   │   │           │   ├── Physics2DPlugin.min.js
+│   │   │           │   ├── Physics2DPlugin.min.js.map
+│   │   │           │   ├── PhysicsPropsPlugin.js
+│   │   │           │   ├── PhysicsPropsPlugin.min.js
+│   │   │           │   ├── PhysicsPropsPlugin.min.js.map
+│   │   │           │   ├── PixiPlugin.js
+│   │   │           │   ├── PixiPlugin.min.js
+│   │   │           │   ├── PixiPlugin.min.js.map
+│   │   │           │   ├── ScrambleTextPlugin.js
+│   │   │           │   ├── ScrambleTextPlugin.min.js
+│   │   │           │   ├── ScrambleTextPlugin.min.js.map
+│   │   │           │   ├── ScrollSmoother.js
+│   │   │           │   ├── ScrollSmoother.min.js
+│   │   │           │   ├── ScrollSmoother.min.js.map
+│   │   │           │   ├── ScrollToPlugin.js
+│   │   │           │   ├── ScrollToPlugin.min.js
+│   │   │           │   ├── ScrollToPlugin.min.js.map
+│   │   │           │   ├── ScrollTrigger.js
+│   │   │           │   ├── ScrollTrigger.min.js
+│   │   │           │   ├── ScrollTrigger.min.js.map
+│   │   │           │   ├── SplitText.js
+│   │   │           │   ├── SplitText.min.js
+│   │   │           │   ├── SplitText.min.js.map
+│   │   │           │   ├── TextPlugin.js
+│   │   │           │   ├── TextPlugin.min.js
+│   │   │           │   └── TextPlugin.min.js.map
+│   │   │           ├── Draggable.js
+│   │   │           ├── DrawSVGPlugin.js
+│   │   │           ├── EaselPlugin.js
+│   │   │           ├── EasePack.js
+│   │   │           ├── Flip.js
+│   │   │           ├── gsap-core.js
+│   │   │           ├── GSDevTools.js
+│   │   │           ├── index.js
+│   │   │           ├── InertiaPlugin.js
+│   │   │           ├── MorphSVGPlugin.js
+│   │   │           ├── MotionPathHelper.js
+│   │   │           ├── MotionPathPlugin.js
+│   │   │           ├── Observer.js
+│   │   │           ├── package.json
+│   │   │           ├── Physics2DPlugin.js
+│   │   │           ├── PhysicsPropsPlugin.js
+│   │   │           ├── PixiPlugin.js
+│   │   │           ├── README.md
+│   │   │           ├── ScrambleTextPlugin.js
+│   │   │           ├── ScrollSmoother.js
+│   │   │           ├── ScrollToPlugin.js
+│   │   │           ├── ScrollTrigger.js
+│   │   │           ├── SECURITY.md
+│   │   │           ├── SplitText.js
+│   │   │           ├── src
+│   │   │           │   ├── all.js
+│   │   │           │   ├── CSSPlugin.js
+│   │   │           │   ├── CSSRulePlugin.js
+│   │   │           │   ├── CustomBounce.js
+│   │   │           │   ├── CustomEase.js
+│   │   │           │   ├── CustomWiggle.js
+│   │   │           │   ├── Draggable.js
+│   │   │           │   ├── DrawSVGPlugin.js
+│   │   │           │   ├── EaselPlugin.js
+│   │   │           │   ├── EasePack.js
+│   │   │           │   ├── Flip.js
+│   │   │           │   ├── gsap-core.js
+│   │   │           │   ├── GSDevTools.js
+│   │   │           │   ├── index.js
+│   │   │           │   ├── InertiaPlugin.js
+│   │   │           │   ├── MorphSVGPlugin.js
+│   │   │           │   ├── MotionPathHelper.js
+│   │   │           │   ├── MotionPathPlugin.js
+│   │   │           │   ├── Observer.js
+│   │   │           │   ├── Physics2DPlugin.js
+│   │   │           │   ├── PhysicsPropsPlugin.js
+│   │   │           │   ├── PixiPlugin.js
+│   │   │           │   ├── ScrambleTextPlugin.js
+│   │   │           │   ├── ScrollSmoother.js
+│   │   │           │   ├── ScrollToPlugin.js
+│   │   │           │   ├── ScrollTrigger.js
+│   │   │           │   ├── SplitText.js
+│   │   │           │   ├── SplitText.ts
+│   │   │           │   ├── TextPlugin.js
+│   │   │           │   └── utils
+│   │   │           │       ├── matrix.js
+│   │   │           │       ├── PathEditor.js
+│   │   │           │       ├── paths.js
+│   │   │           │       ├── strings.js
+│   │   │           │       └── VelocityTracker.js
+│   │   │           ├── TextPlugin.js
+│   │   │           ├── types
+│   │   │           │   ├── animation.d.ts
+│   │   │           │   ├── css-plugin.d.ts
+│   │   │           │   ├── css-rule-plugin.d.ts
+│   │   │           │   ├── custom-bounce.d.ts
+│   │   │           │   ├── custom-ease.d.ts
+│   │   │           │   ├── custom-wiggle.d.ts
+│   │   │           │   ├── Draggable.d.ts
+│   │   │           │   ├── draw-svg-plugin.d.ts
+│   │   │           │   ├── ease.d.ts
+│   │   │           │   ├── easel-plugin.d.ts
+│   │   │           │   ├── Flip.d.ts
+│   │   │           │   ├── gsap-core.d.ts
+│   │   │           │   ├── gsap-plugins.d.ts
+│   │   │           │   ├── gsap-utils.d.ts
+│   │   │           │   ├── gs-dev-tools.d.ts
+│   │   │           │   ├── index.d.ts
+│   │   │           │   ├── inertia-plugin.d.ts
+│   │   │           │   ├── morph-svg-plugin.d.ts
+│   │   │           │   ├── motion-path-helper.d.ts
+│   │   │           │   ├── motion-path-plugin.d.ts
+│   │   │           │   ├── Observer.d.ts
+│   │   │           │   ├── physics-2d-plugin.d.ts
+│   │   │           │   ├── physics-props-plugin.d.ts
+│   │   │           │   ├── pixi-plugin.d.ts
+│   │   │           │   ├── scramble-text-plugin.d.ts
+│   │   │           │   ├── scroll-smoother.d.ts
+│   │   │           │   ├── scroll-to-plugin.d.ts
+│   │   │           │   ├── scroll-trigger.d.ts
+│   │   │           │   ├── split-text.d.ts
+│   │   │           │   ├── text-plugin.d.ts
+│   │   │           │   ├── timeline.d.ts
+│   │   │           │   ├── tween.d.ts
+│   │   │           │   └── utils
+│   │   │           │       └── VelocityTracker.d.ts
+│   │   │           └── utils
+│   │   │               ├── matrix.js
+│   │   │               ├── PathEditor.js
+│   │   │               ├── paths.js
+│   │   │               ├── strings.js
+│   │   │               └── VelocityTracker.js
+│   │   ├── howler@2.2.4
+│   │   │   └── node_modules
+│   │   │       └── howler
+│   │   │           ├── dist
+│   │   │           │   ├── howler.core.min.js
+│   │   │           │   ├── howler.js
+│   │   │           │   ├── howler.min.js
+│   │   │           │   └── howler.spatial.min.js
+│   │   │           ├── LICENSE.md
+│   │   │           ├── package.json
+│   │   │           ├── README.md
+│   │   │           └── src
+│   │   │               ├── howler.core.js
+│   │   │               └── plugins
+│   │   │                   └── howler.spatial.js
+│   │   ├── lightningcss@1.32.0
+│   │   │   └── node_modules
+│   │   │       ├── detect-libc -> ../../detect-libc@2.1.2/node_modules/detect-libc
+│   │   │       ├── lightningcss
+│   │   │       │   ├── LICENSE
+│   │   │       │   ├── node
+│   │   │       │   │   ├── ast.d.ts
+│   │   │       │   │   ├── ast.js.flow
+│   │   │       │   │   ├── browserslistToTargets.js
+│   │   │       │   │   ├── composeVisitors.js
+│   │   │       │   │   ├── flags.js
+│   │   │       │   │   ├── index.d.ts
+│   │   │       │   │   ├── index.js
+│   │   │       │   │   ├── index.js.flow
+│   │   │       │   │   ├── index.mjs
+│   │   │       │   │   ├── targets.d.ts
+│   │   │       │   │   └── targets.js.flow
+│   │   │       │   ├── package.json
+│   │   │       │   └── README.md
+│   │   │       └── lightningcss-linux-x64-gnu -> ../../lightningcss-linux-x64-gnu@1.32.0/node_modules/lightningcss-linux-x64-gnu
+│   │   ├── lightningcss-linux-x64-gnu@1.32.0
+│   │   │   └── node_modules
+│   │   │       └── lightningcss-linux-x64-gnu
+│   │   │           ├── LICENSE
+│   │   │           ├── lightningcss.linux-x64-gnu.node
+│   │   │           ├── package.json
+│   │   │           └── README.md
+│   │   ├── lil-gui@0.21.0
+│   │   │   └── node_modules
+│   │   │       └── lil-gui
+│   │   │           ├── dist
+│   │   │           │   ├── lil-gui.css
+│   │   │           │   ├── lil-gui.esm.d.ts
+│   │   │           │   ├── lil-gui.esm.js
+│   │   │           │   ├── lil-gui.esm.min.js
+│   │   │           │   ├── lil-gui.min.css
+│   │   │           │   ├── lil-gui.umd.js
+│   │   │           │   └── lil-gui.umd.min.js
+│   │   │           ├── LICENSE.md
+│   │   │           ├── package.json
+│   │   │           └── README.md
+│   │   ├── lock.yaml
+│   │   ├── nanoid@3.3.12
+│   │   │   └── node_modules
+│   │   │       └── nanoid
+│   │   │           ├── async
+│   │   │           │   ├── index.browser.cjs
+│   │   │           │   ├── index.browser.js
+│   │   │           │   ├── index.cjs
+│   │   │           │   ├── index.d.ts
+│   │   │           │   ├── index.js
+│   │   │           │   ├── index.native.js
+│   │   │           │   └── package.json
+│   │   │           ├── bin
+│   │   │           │   └── nanoid.cjs
+│   │   │           ├── .claude
+│   │   │           │   └── settings.local.json
+│   │   │           ├── index.browser.cjs
+│   │   │           ├── index.browser.js
+│   │   │           ├── index.cjs
+│   │   │           ├── index.d.cts
+│   │   │           ├── index.d.ts
+│   │   │           ├── index.js
+│   │   │           ├── LICENSE
+│   │   │           ├── nanoid.js
+│   │   │           ├── node_modules
+│   │   │           │   └── .bin
+│   │   │           │       └── nanoid
+│   │   │           ├── non-secure
+│   │   │           │   ├── index.cjs
+│   │   │           │   ├── index.d.ts
+│   │   │           │   ├── index.js
+│   │   │           │   └── package.json
+│   │   │           ├── package.json
+│   │   │           ├── README.md
+│   │   │           └── url-alphabet
+│   │   │               ├── index.cjs
+│   │   │               ├── index.js
+│   │   │               └── package.json
+│   │   ├── node_modules
+│   │   │   ├── .bin
+│   │   │   │   ├── nanoid
+│   │   │   │   └── rolldown
+│   │   │   ├── detect-libc -> ../detect-libc@2.1.2/node_modules/detect-libc
+│   │   │   ├── fdir -> ../fdir@6.5.0_picomatch@4.0.4/node_modules/fdir
+│   │   │   ├── lightningcss -> ../lightningcss@1.32.0/node_modules/lightningcss
+│   │   │   ├── lightningcss-linux-x64-gnu -> ../lightningcss-linux-x64-gnu@1.32.0/node_modules/lightningcss-linux-x64-gnu
+│   │   │   ├── nanoid -> ../nanoid@3.3.12/node_modules/nanoid
+│   │   │   ├── @oxc-project
+│   │   │   │   └── types -> ../../@oxc-project+types@0.129.0/node_modules/@oxc-project/types
+│   │   │   ├── picocolors -> ../picocolors@1.1.1/node_modules/picocolors
+│   │   │   ├── picomatch -> ../picomatch@4.0.4/node_modules/picomatch
+│   │   │   ├── postcss -> ../postcss@8.5.14/node_modules/postcss
+│   │   │   ├── @rolldown
+│   │   │   │   ├── binding-linux-x64-gnu -> ../../@rolldown+binding-linux-x64-gnu@1.0.0/node_modules/@rolldown/binding-linux-x64-gnu
+│   │   │   │   └── pluginutils -> ../../@rolldown+pluginutils@1.0.0/node_modules/@rolldown/pluginutils
+│   │   │   ├── rolldown -> ../rolldown@1.0.0/node_modules/rolldown
+│   │   │   ├── source-map-js -> ../source-map-js@1.2.1/node_modules/source-map-js
+│   │   │   └── tinyglobby -> ../tinyglobby@0.2.16/node_modules/tinyglobby
+│   │   ├── normalize-wheel@1.0.1
+│   │   │   └── node_modules
+│   │   │       └── normalize-wheel
+│   │   │           ├── index.js
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           ├── README.md
+│   │   │           └── src
+│   │   │               ├── ExecutionEnvironment.js
+│   │   │               ├── isEventSupported.js
+│   │   │               ├── normalizeWheel.js
+│   │   │               └── UserAgent_DEPRECATED.js
+│   │   ├── @oxc-project+types@0.129.0
+│   │   │   └── node_modules
+│   │   │       └── @oxc-project
+│   │   │           └── types
+│   │   │               ├── LICENSE
+│   │   │               ├── package.json
+│   │   │               ├── README.md
+│   │   │               └── types.d.ts
+│   │   ├── picocolors@1.1.1
+│   │   │   └── node_modules
+│   │   │       └── picocolors
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           ├── picocolors.browser.js
+│   │   │           ├── picocolors.d.ts
+│   │   │           ├── picocolors.js
+│   │   │           ├── README.md
+│   │   │           └── types.d.ts
+│   │   ├── picomatch@4.0.4
+│   │   │   └── node_modules
+│   │   │       └── picomatch
+│   │   │           ├── index.js
+│   │   │           ├── lib
+│   │   │           │   ├── constants.js
+│   │   │           │   ├── parse.js
+│   │   │           │   ├── picomatch.js
+│   │   │           │   ├── scan.js
+│   │   │           │   └── utils.js
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           ├── posix.js
+│   │   │           └── README.md
+│   │   ├── postcss@8.5.14
+│   │   │   └── node_modules
+│   │   │       ├── nanoid -> ../../nanoid@3.3.12/node_modules/nanoid
+│   │   │       ├── picocolors -> ../../picocolors@1.1.1/node_modules/picocolors
+│   │   │       ├── postcss
+│   │   │       │   ├── lib
+│   │   │       │   │   ├── at-rule.d.ts
+│   │   │       │   │   ├── at-rule.js
+│   │   │       │   │   ├── comment.d.ts
+│   │   │       │   │   ├── comment.js
+│   │   │       │   │   ├── container.d.ts
+│   │   │       │   │   ├── container.js
+│   │   │       │   │   ├── css-syntax-error.d.ts
+│   │   │       │   │   ├── css-syntax-error.js
+│   │   │       │   │   ├── declaration.d.ts
+│   │   │       │   │   ├── declaration.js
+│   │   │       │   │   ├── document.d.ts
+│   │   │       │   │   ├── document.js
+│   │   │       │   │   ├── fromJSON.d.ts
+│   │   │       │   │   ├── fromJSON.js
+│   │   │       │   │   ├── input.d.ts
+│   │   │       │   │   ├── input.js
+│   │   │       │   │   ├── lazy-result.d.ts
+│   │   │       │   │   ├── lazy-result.js
+│   │   │       │   │   ├── list.d.ts
+│   │   │       │   │   ├── list.js
+│   │   │       │   │   ├── map-generator.js
+│   │   │       │   │   ├── node.d.ts
+│   │   │       │   │   ├── node.js
+│   │   │       │   │   ├── no-work-result.d.ts
+│   │   │       │   │   ├── no-work-result.js
+│   │   │       │   │   ├── parse.d.ts
+│   │   │       │   │   ├── parse.js
+│   │   │       │   │   ├── parser.js
+│   │   │       │   │   ├── postcss.d.mts
+│   │   │       │   │   ├── postcss.d.ts
+│   │   │       │   │   ├── postcss.js
+│   │   │       │   │   ├── postcss.mjs
+│   │   │       │   │   ├── previous-map.d.ts
+│   │   │       │   │   ├── previous-map.js
+│   │   │       │   │   ├── processor.d.ts
+│   │   │       │   │   ├── processor.js
+│   │   │       │   │   ├── result.d.ts
+│   │   │       │   │   ├── result.js
+│   │   │       │   │   ├── root.d.ts
+│   │   │       │   │   ├── root.js
+│   │   │       │   │   ├── rule.d.ts
+│   │   │       │   │   ├── rule.js
+│   │   │       │   │   ├── stringifier.d.ts
+│   │   │       │   │   ├── stringifier.js
+│   │   │       │   │   ├── stringify.d.ts
+│   │   │       │   │   ├── stringify.js
+│   │   │       │   │   ├── symbols.js
+│   │   │       │   │   ├── terminal-highlight.js
+│   │   │       │   │   ├── tokenize.js
+│   │   │       │   │   ├── warning.d.ts
+│   │   │       │   │   ├── warning.js
+│   │   │       │   │   └── warn-once.js
+│   │   │       │   ├── LICENSE
+│   │   │       │   ├── node_modules
+│   │   │       │   │   └── .bin
+│   │   │       │   │       └── nanoid
+│   │   │       │   ├── package.json
+│   │   │       │   └── README.md
+│   │   │       └── source-map-js -> ../../source-map-js@1.2.1/node_modules/source-map-js
+│   │   ├── rolldown@1.0.0
+│   │   │   └── node_modules
+│   │   │       ├── @oxc-project
+│   │   │       │   └── types -> ../../../@oxc-project+types@0.129.0/node_modules/@oxc-project/types
+│   │   │       ├── @rolldown
+│   │   │       │   ├── binding-linux-x64-gnu -> ../../../@rolldown+binding-linux-x64-gnu@1.0.0/node_modules/@rolldown/binding-linux-x64-gnu
+│   │   │       │   └── pluginutils -> ../../../@rolldown+pluginutils@1.0.0/node_modules/@rolldown/pluginutils
+│   │   │       └── rolldown
+│   │   │           ├── bin
+│   │   │           │   └── cli.mjs
+│   │   │           ├── dist
+│   │   │           │   ├── cli.d.mts
+│   │   │           │   ├── cli.mjs
+│   │   │           │   ├── config.d.mts
+│   │   │           │   ├── config.mjs
+│   │   │           │   ├── experimental-index.d.mts
+│   │   │           │   ├── experimental-index.mjs
+│   │   │           │   ├── experimental-runtime-types.d.ts
+│   │   │           │   ├── filter-index.d.mts
+│   │   │           │   ├── filter-index.mjs
+│   │   │           │   ├── get-log-filter.d.mts
+│   │   │           │   ├── get-log-filter.mjs
+│   │   │           │   ├── index.d.mts
+│   │   │           │   ├── index.mjs
+│   │   │           │   ├── parallel-plugin.d.mts
+│   │   │           │   ├── parallel-plugin.mjs
+│   │   │           │   ├── parallel-plugin-worker.d.mts
+│   │   │           │   ├── parallel-plugin-worker.mjs
+│   │   │           │   ├── parse-ast-index.d.mts
+│   │   │           │   ├── parse-ast-index.mjs
+│   │   │           │   ├── plugins-index.d.mts
+│   │   │           │   ├── plugins-index.mjs
+│   │   │           │   ├── shared
+│   │   │           │   │   ├── binding-ESkOU1xr.mjs
+│   │   │           │   │   ├── bindingify-input-options-zrVFGksD.mjs
+│   │   │           │   │   ├── binding-zH1vcmbM.d.mts
+│   │   │           │   │   ├── constructors-D0W3rNfA.d.mts
+│   │   │           │   │   ├── constructors-D6i2Tbyl.mjs
+│   │   │           │   │   ├── define-config-5HJ1b9vG.d.mts
+│   │   │           │   │   ├── define-config-DJOr6Iwt.mjs
+│   │   │           │   │   ├── error-BrnLyQ-g.mjs
+│   │   │           │   │   ├── get-log-filter-semyr3Lj.d.mts
+│   │   │           │   │   ├── load-config-xUNmcCRn.mjs
+│   │   │           │   │   ├── logging-C6h4g8dA.d.mts
+│   │   │           │   │   ├── logs-D80CXhvg.mjs
+│   │   │           │   │   ├── misc-DJYbNKZX.mjs
+│   │   │           │   │   ├── normalize-string-or-regex-dAjLOSbp.mjs
+│   │   │           │   │   ├── parse-_9Vwp6y3.mjs
+│   │   │           │   │   ├── prompt-U5ajztzG.mjs
+│   │   │           │   │   ├── resolve-tsconfig-DCdBlPeK.mjs
+│   │   │           │   │   ├── rolldown-build-D_ShytiL.mjs
+│   │   │           │   │   ├── rolldown-hwU2j9UL.mjs
+│   │   │           │   │   ├── transform-DgZ3paSD.d.mts
+│   │   │           │   │   └── watch-Bak_bDNe.mjs
+│   │   │           │   ├── utils-index.d.mts
+│   │   │           │   └── utils-index.mjs
+│   │   │           ├── LICENSE
+│   │   │           ├── node_modules
+│   │   │           │   └── .bin
+│   │   │           │       └── rolldown
+│   │   │           ├── package.json
+│   │   │           └── README.md
+│   │   ├── @rolldown+binding-linux-x64-gnu@1.0.0
+│   │   │   └── node_modules
+│   │   │       └── @rolldown
+│   │   │           └── binding-linux-x64-gnu
+│   │   │               ├── package.json
+│   │   │               ├── README.md
+│   │   │               └── rolldown-binding.linux-x64-gnu.node
+│   │   ├── @rolldown+pluginutils@1.0.0
+│   │   │   └── node_modules
+│   │   │       └── @rolldown
+│   │   │           └── pluginutils
+│   │   │               ├── dist
+│   │   │               │   ├── filter
+│   │   │               │   │   ├── composable-filters.d.ts
+│   │   │               │   │   ├── composable-filters.js
+│   │   │               │   │   ├── filter-vite-plugins.d.ts
+│   │   │               │   │   ├── filter-vite-plugins.js
+│   │   │               │   │   ├── index.d.ts
+│   │   │               │   │   ├── index.js
+│   │   │               │   │   ├── simple-filters.d.ts
+│   │   │               │   │   └── simple-filters.js
+│   │   │               │   ├── index.d.ts
+│   │   │               │   ├── index.js
+│   │   │               │   ├── utils.d.ts
+│   │   │               │   └── utils.js
+│   │   │               ├── LICENSE
+│   │   │               ├── package.json
+│   │   │               └── README.md
+│   │   ├── source-map-js@1.2.1
+│   │   │   └── node_modules
+│   │   │       └── source-map-js
+│   │   │           ├── lib
+│   │   │           │   ├── array-set.js
+│   │   │           │   ├── base64.js
+│   │   │           │   ├── base64-vlq.js
+│   │   │           │   ├── binary-search.js
+│   │   │           │   ├── mapping-list.js
+│   │   │           │   ├── quick-sort.js
+│   │   │           │   ├── source-map-consumer.d.ts
+│   │   │           │   ├── source-map-consumer.js
+│   │   │           │   ├── source-map-generator.d.ts
+│   │   │           │   ├── source-map-generator.js
+│   │   │           │   ├── source-node.d.ts
+│   │   │           │   ├── source-node.js
+│   │   │           │   └── util.js
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           ├── README.md
+│   │   │           ├── source-map.d.ts
+│   │   │           └── source-map.js
+│   │   ├── three@0.183.2
+│   │   │   └── node_modules
+│   │   │       └── three
+│   │   │           ├── build
+│   │   │           │   ├── three.cjs
+│   │   │           │   ├── three.core.js
+│   │   │           │   ├── three.core.min.js
+│   │   │           │   ├── three.module.js
+│   │   │           │   ├── three.module.min.js
+│   │   │           │   ├── three.tsl.js
+│   │   │           │   ├── three.tsl.min.js
+│   │   │           │   ├── three.webgpu.js
+│   │   │           │   ├── three.webgpu.min.js
+│   │   │           │   ├── three.webgpu.nodes.js
+│   │   │           │   └── three.webgpu.nodes.min.js
+│   │   │           ├── examples
+│   │   │           │   ├── fonts
+│   │   │           │   │   ├── droid
+│   │   │           │   │   │   ├── droid_sans_bold.typeface.json
+│   │   │           │   │   │   ├── droid_sans_mono_regular.typeface.json
+│   │   │           │   │   │   ├── droid_sans_regular.typeface.json
+│   │   │           │   │   │   ├── droid_serif_bold.typeface.json
+│   │   │           │   │   │   ├── droid_serif_regular.typeface.json
+│   │   │           │   │   │   ├── NOTICE
+│   │   │           │   │   │   └── README.txt
+│   │   │           │   │   ├── gentilis_bold.typeface.json
+│   │   │           │   │   ├── gentilis_regular.typeface.json
+│   │   │           │   │   ├── helvetiker_bold.typeface.json
+│   │   │           │   │   ├── helvetiker_regular.typeface.json
+│   │   │           │   │   ├── LICENSE
+│   │   │           │   │   ├── MPLUSRounded1c
+│   │   │           │   │   │   ├── MPLUSRounded1c-Regular.typeface.json.zip
+│   │   │           │   │   │   └── OFL.txt
+│   │   │           │   │   ├── optimer_bold.typeface.json
+│   │   │           │   │   ├── optimer_regular.typeface.json
+│   │   │           │   │   ├── README.md
+│   │   │           │   │   └── ttf
+│   │   │           │   │       ├── kenpixel.ttf
+│   │   │           │   │       └── README.md
+│   │   │           │   └── jsm
+│   │   │           │       ├── Addons.js
+│   │   │           │       ├── animation
+│   │   │           │       │   ├── AnimationClipCreator.js
+│   │   │           │       │   └── CCDIKSolver.js
+│   │   │           │       ├── capabilities
+│   │   │           │       │   ├── WebGL.js
+│   │   │           │       │   └── WebGPU.js
+│   │   │           │       ├── controls
+│   │   │           │       │   ├── ArcballControls.js
+│   │   │           │       │   ├── DragControls.js
+│   │   │           │       │   ├── FirstPersonControls.js
+│   │   │           │       │   ├── FlyControls.js
+│   │   │           │       │   ├── MapControls.js
+│   │   │           │       │   ├── OrbitControls.js
+│   │   │           │       │   ├── PointerLockControls.js
+│   │   │           │       │   ├── TrackballControls.js
+│   │   │           │       │   └── TransformControls.js
+│   │   │           │       ├── csm
+│   │   │           │       │   ├── CSMFrustum.js
+│   │   │           │       │   ├── CSMHelper.js
+│   │   │           │       │   ├── CSM.js
+│   │   │           │       │   ├── CSMShader.js
+│   │   │           │       │   └── CSMShadowNode.js
+│   │   │           │       ├── curves
+│   │   │           │       │   ├── CurveExtras.js
+│   │   │           │       │   ├── NURBSCurve.js
+│   │   │           │       │   ├── NURBSSurface.js
+│   │   │           │       │   ├── NURBSUtils.js
+│   │   │           │       │   └── NURBSVolume.js
+│   │   │           │       ├── effects
+│   │   │           │       │   ├── AnaglyphEffect.js
+│   │   │           │       │   ├── AsciiEffect.js
+│   │   │           │       │   ├── OutlineEffect.js
+│   │   │           │       │   ├── ParallaxBarrierEffect.js
+│   │   │           │       │   └── StereoEffect.js
+│   │   │           │       ├── environments
+│   │   │           │       │   ├── ColorEnvironment.js
+│   │   │           │       │   ├── DebugEnvironment.js
+│   │   │           │       │   └── RoomEnvironment.js
+│   │   │           │       ├── exporters
+│   │   │           │       │   ├── DRACOExporter.js
+│   │   │           │       │   ├── EXRExporter.js
+│   │   │           │       │   ├── GLTFExporter.js
+│   │   │           │       │   ├── KTX2Exporter.js
+│   │   │           │       │   ├── OBJExporter.js
+│   │   │           │       │   ├── PLYExporter.js
+│   │   │           │       │   ├── STLExporter.js
+│   │   │           │       │   └── USDZExporter.js
+│   │   │           │       ├── geometries
+│   │   │           │       │   ├── BoxLineGeometry.js
+│   │   │           │       │   ├── ConvexGeometry.js
+│   │   │           │       │   ├── DecalGeometry.js
+│   │   │           │       │   ├── ParametricFunctions.js
+│   │   │           │       │   ├── ParametricGeometry.js
+│   │   │           │       │   ├── RoundedBoxGeometry.js
+│   │   │           │       │   ├── TeapotGeometry.js
+│   │   │           │       │   └── TextGeometry.js
+│   │   │           │       ├── gpgpu
+│   │   │           │       │   └── BitonicSort.js
+│   │   │           │       ├── helpers
+│   │   │           │       │   ├── AnimationPathHelper.js
+│   │   │           │       │   ├── LightProbeHelperGPU.js
+│   │   │           │       │   ├── LightProbeHelper.js
+│   │   │           │       │   ├── OctreeHelper.js
+│   │   │           │       │   ├── PositionalAudioHelper.js
+│   │   │           │       │   ├── RapierHelper.js
+│   │   │           │       │   ├── RectAreaLightHelper.js
+│   │   │           │       │   ├── TextureHelperGPU.js
+│   │   │           │       │   ├── TextureHelper.js
+│   │   │           │       │   ├── VertexNormalsHelper.js
+│   │   │           │       │   ├── VertexTangentsHelper.js
+│   │   │           │       │   └── ViewHelper.js
+│   │   │           │       ├── inspector
+│   │   │           │       │   ├── Inspector.js
+│   │   │           │       │   ├── RendererInspector.js
+│   │   │           │       │   ├── tabs
+│   │   │           │       │   │   ├── Console.js
+│   │   │           │       │   │   ├── Parameters.js
+│   │   │           │       │   │   ├── Performance.js
+│   │   │           │       │   │   └── Viewer.js
+│   │   │           │       │   └── ui
+│   │   │           │       │       ├── Graph.js
+│   │   │           │       │       ├── Item.js
+│   │   │           │       │       ├── List.js
+│   │   │           │       │       ├── Profiler.js
+│   │   │           │       │       ├── Style.js
+│   │   │           │       │       ├── Tab.js
+│   │   │           │       │       ├── utils.js
+│   │   │           │       │       └── Values.js
+│   │   │           │       ├── interactive
+│   │   │           │       │   ├── HTMLMesh.js
+│   │   │           │       │   ├── InteractiveGroup.js
+│   │   │           │       │   ├── SelectionBox.js
+│   │   │           │       │   └── SelectionHelper.js
+│   │   │           │       ├── libs
+│   │   │           │       │   ├── ammo.wasm.js
+│   │   │           │       │   ├── ammo.wasm.wasm
+│   │   │           │       │   ├── basis
+│   │   │           │       │   │   ├── basis_transcoder.js
+│   │   │           │       │   │   ├── basis_transcoder.wasm
+│   │   │           │       │   │   └── README.md
+│   │   │           │       │   ├── chevrotain.module.min.js
+│   │   │           │       │   ├── demuxer_mp4.js
+│   │   │           │       │   ├── draco
+│   │   │           │       │   │   ├── draco_decoder.js
+│   │   │           │       │   │   ├── draco_decoder.wasm
+│   │   │           │       │   │   ├── draco_encoder.js
+│   │   │           │       │   │   ├── draco_wasm_wrapper.js
+│   │   │           │       │   │   ├── gltf
+│   │   │           │       │   │   │   ├── draco_decoder.js
+│   │   │           │       │   │   │   ├── draco_decoder.wasm
+│   │   │           │       │   │   │   ├── draco_encoder.js
+│   │   │           │       │   │   │   └── draco_wasm_wrapper.js
+│   │   │           │       │   │   └── README.md
+│   │   │           │       │   ├── ecsy.module.js
+│   │   │           │       │   ├── fflate.module.js
+│   │   │           │       │   ├── ktx-parse.module.js
+│   │   │           │       │   ├── lil-gui.module.min.js
+│   │   │           │       │   ├── lottie_canvas.module.js
+│   │   │           │       │   ├── meshopt_decoder.module.js
+│   │   │           │       │   ├── mikktspace.module.js
+│   │   │           │       │   ├── motion-controllers.module.js
+│   │   │           │       │   ├── opentype.module.js
+│   │   │           │       │   ├── potpack.module.js
+│   │   │           │       │   ├── rhino3dm
+│   │   │           │       │   │   ├── rhino3dm.js
+│   │   │           │       │   │   ├── rhino3dm.module.js
+│   │   │           │       │   │   └── rhino3dm.wasm
+│   │   │           │       │   ├── stats.module.js
+│   │   │           │       │   ├── surfaceNet.js
+│   │   │           │       │   ├── tween.module.js
+│   │   │           │       │   ├── utif.module.js
+│   │   │           │       │   └── zstddec.module.js
+│   │   │           │       ├── lighting
+│   │   │           │       │   └── TiledLighting.js
+│   │   │           │       ├── lights
+│   │   │           │       │   ├── LightProbeGenerator.js
+│   │   │           │       │   ├── RectAreaLightTexturesLib.js
+│   │   │           │       │   └── RectAreaLightUniformsLib.js
+│   │   │           │       ├── lines
+│   │   │           │       │   ├── Line2.js
+│   │   │           │       │   ├── LineGeometry.js
+│   │   │           │       │   ├── LineMaterial.js
+│   │   │           │       │   ├── LineSegments2.js
+│   │   │           │       │   ├── LineSegmentsGeometry.js
+│   │   │           │       │   ├── webgpu
+│   │   │           │       │   │   ├── Line2.js
+│   │   │           │       │   │   ├── LineSegments2.js
+│   │   │           │       │   │   └── Wireframe.js
+│   │   │           │       │   ├── WireframeGeometry2.js
+│   │   │           │       │   └── Wireframe.js
+│   │   │           │       ├── loaders
+│   │   │           │       │   ├── 3DMLoader.js
+│   │   │           │       │   ├── 3MFLoader.js
+│   │   │           │       │   ├── AMFLoader.js
+│   │   │           │       │   ├── BVHLoader.js
+│   │   │           │       │   ├── collada
+│   │   │           │       │   │   ├── ColladaComposer.js
+│   │   │           │       │   │   └── ColladaParser.js
+│   │   │           │       │   ├── ColladaLoader.js
+│   │   │           │       │   ├── DDSLoader.js
+│   │   │           │       │   ├── DRACOLoader.js
+│   │   │           │       │   ├── EXRLoader.js
+│   │   │           │       │   ├── FBXLoader.js
+│   │   │           │       │   ├── FontLoader.js
+│   │   │           │       │   ├── GCodeLoader.js
+│   │   │           │       │   ├── GLTFLoader.js
+│   │   │           │       │   ├── HDRCubeTextureLoader.js
+│   │   │           │       │   ├── HDRLoader.js
+│   │   │           │       │   ├── IESLoader.js
+│   │   │           │       │   ├── KMZLoader.js
+│   │   │           │       │   ├── KTX2Loader.js
+│   │   │           │       │   ├── KTXLoader.js
+│   │   │           │       │   ├── LDrawLoader.js
+│   │   │           │       │   ├── LottieLoader.js
+│   │   │           │       │   ├── LUT3dlLoader.js
+│   │   │           │       │   ├── LUTCubeLoader.js
+│   │   │           │       │   ├── LUTImageLoader.js
+│   │   │           │       │   ├── lwo
+│   │   │           │       │   │   ├── IFFParser.js
+│   │   │           │       │   │   ├── LWO2Parser.js
+│   │   │           │       │   │   └── LWO3Parser.js
+│   │   │           │       │   ├── LWOLoader.js
+│   │   │           │       │   ├── MaterialXLoader.js
+│   │   │           │       │   ├── MD2Loader.js
+│   │   │           │       │   ├── MDDLoader.js
+│   │   │           │       │   ├── MTLLoader.js
+│   │   │           │       │   ├── NRRDLoader.js
+│   │   │           │       │   ├── OBJLoader.js
+│   │   │           │       │   ├── PCDLoader.js
+│   │   │           │       │   ├── PDBLoader.js
+│   │   │           │       │   ├── PLYLoader.js
+│   │   │           │       │   ├── PVRLoader.js
+│   │   │           │       │   ├── RGBELoader.js
+│   │   │           │       │   ├── STLLoader.js
+│   │   │           │       │   ├── SVGLoader.js
+│   │   │           │       │   ├── TDSLoader.js
+│   │   │           │       │   ├── TGALoader.js
+│   │   │           │       │   ├── TIFFLoader.js
+│   │   │           │       │   ├── TTFLoader.js
+│   │   │           │       │   ├── UltraHDRLoader.js
+│   │   │           │       │   ├── usd
+│   │   │           │       │   │   ├── USDAParser.js
+│   │   │           │       │   │   ├── USDComposer.js
+│   │   │           │       │   │   └── USDCParser.js
+│   │   │           │       │   ├── USDLoader.js
+│   │   │           │       │   ├── USDZLoader.js
+│   │   │           │       │   ├── VOXLoader.js
+│   │   │           │       │   ├── VRMLLoader.js
+│   │   │           │       │   ├── VTKLoader.js
+│   │   │           │       │   └── XYZLoader.js
+│   │   │           │       ├── materials
+│   │   │           │       │   ├── LDrawConditionalLineMaterial.js
+│   │   │           │       │   ├── LDrawConditionalLineNodeMaterial.js
+│   │   │           │       │   └── WoodNodeMaterial.js
+│   │   │           │       ├── math
+│   │   │           │       │   ├── Capsule.js
+│   │   │           │       │   ├── ColorConverter.js
+│   │   │           │       │   ├── ColorSpaces.js
+│   │   │           │       │   ├── ConvexHull.js
+│   │   │           │       │   ├── ImprovedNoise.js
+│   │   │           │       │   ├── Lut.js
+│   │   │           │       │   ├── MeshSurfaceSampler.js
+│   │   │           │       │   ├── OBB.js
+│   │   │           │       │   ├── Octree.js
+│   │   │           │       │   └── SimplexNoise.js
+│   │   │           │       ├── misc
+│   │   │           │       │   ├── ConvexObjectBreaker.js
+│   │   │           │       │   ├── GPUComputationRenderer.js
+│   │   │           │       │   ├── Gyroscope.js
+│   │   │           │       │   ├── MD2CharacterComplex.js
+│   │   │           │       │   ├── MD2Character.js
+│   │   │           │       │   ├── MorphAnimMesh.js
+│   │   │           │       │   ├── MorphBlendMesh.js
+│   │   │           │       │   ├── ProgressiveLightMapGPU.js
+│   │   │           │       │   ├── ProgressiveLightMap.js
+│   │   │           │       │   ├── RollerCoaster.js
+│   │   │           │       │   ├── TubePainter.js
+│   │   │           │       │   ├── Volume.js
+│   │   │           │       │   └── VolumeSlice.js
+│   │   │           │       ├── modifiers
+│   │   │           │       │   ├── CurveModifierGPU.js
+│   │   │           │       │   ├── CurveModifier.js
+│   │   │           │       │   ├── EdgeSplitModifier.js
+│   │   │           │       │   ├── SimplifyModifier.js
+│   │   │           │       │   └── TessellateModifier.js
+│   │   │           │       ├── objects
+│   │   │           │       │   ├── GroundedSkybox.js
+│   │   │           │       │   ├── Lensflare.js
+│   │   │           │       │   ├── LensflareMesh.js
+│   │   │           │       │   ├── MarchingCubes.js
+│   │   │           │       │   ├── ReflectorForSSRPass.js
+│   │   │           │       │   ├── Reflector.js
+│   │   │           │       │   ├── Refractor.js
+│   │   │           │       │   ├── ShadowMesh.js
+│   │   │           │       │   ├── Sky.js
+│   │   │           │       │   ├── SkyMesh.js
+│   │   │           │       │   ├── Water2.js
+│   │   │           │       │   ├── Water2Mesh.js
+│   │   │           │       │   ├── Water.js
+│   │   │           │       │   └── WaterMesh.js
+│   │   │           │       ├── offscreen
+│   │   │           │       │   ├── jank.js
+│   │   │           │       │   ├── offscreen.js
+│   │   │           │       │   └── scene.js
+│   │   │           │       ├── physics
+│   │   │           │       │   ├── AmmoPhysics.js
+│   │   │           │       │   ├── JoltPhysics.js
+│   │   │           │       │   └── RapierPhysics.js
+│   │   │           │       ├── postprocessing
+│   │   │           │       │   ├── AfterimagePass.js
+│   │   │           │       │   ├── BloomPass.js
+│   │   │           │       │   ├── BokehPass.js
+│   │   │           │       │   ├── ClearPass.js
+│   │   │           │       │   ├── CubeTexturePass.js
+│   │   │           │       │   ├── DotScreenPass.js
+│   │   │           │       │   ├── EffectComposer.js
+│   │   │           │       │   ├── FilmPass.js
+│   │   │           │       │   ├── FXAAPass.js
+│   │   │           │       │   ├── GlitchPass.js
+│   │   │           │       │   ├── GTAOPass.js
+│   │   │           │       │   ├── HalftonePass.js
+│   │   │           │       │   ├── LUTPass.js
+│   │   │           │       │   ├── MaskPass.js
+│   │   │           │       │   ├── OutlinePass.js
+│   │   │           │       │   ├── OutputPass.js
+│   │   │           │       │   ├── Pass.js
+│   │   │           │       │   ├── RenderPass.js
+│   │   │           │       │   ├── RenderPixelatedPass.js
+│   │   │           │       │   ├── RenderTransitionPass.js
+│   │   │           │       │   ├── SAOPass.js
+│   │   │           │       │   ├── SavePass.js
+│   │   │           │       │   ├── ShaderPass.js
+│   │   │           │       │   ├── SMAAPass.js
+│   │   │           │       │   ├── SSAARenderPass.js
+│   │   │           │       │   ├── SSAOPass.js
+│   │   │           │       │   ├── SSRPass.js
+│   │   │           │       │   ├── TAARenderPass.js
+│   │   │           │       │   ├── TexturePass.js
+│   │   │           │       │   └── UnrealBloomPass.js
+│   │   │           │       ├── renderers
+│   │   │           │       │   ├── CSS2DRenderer.js
+│   │   │           │       │   ├── CSS3DRenderer.js
+│   │   │           │       │   ├── Projector.js
+│   │   │           │       │   └── SVGRenderer.js
+│   │   │           │       ├── shaders
+│   │   │           │       │   ├── ACESFilmicToneMappingShader.js
+│   │   │           │       │   ├── AfterimageShader.js
+│   │   │           │       │   ├── BasicShader.js
+│   │   │           │       │   ├── BleachBypassShader.js
+│   │   │           │       │   ├── BlendShader.js
+│   │   │           │       │   ├── BokehShader2.js
+│   │   │           │       │   ├── BokehShader.js
+│   │   │           │       │   ├── BrightnessContrastShader.js
+│   │   │           │       │   ├── ColorCorrectionShader.js
+│   │   │           │       │   ├── ColorifyShader.js
+│   │   │           │       │   ├── ConvolutionShader.js
+│   │   │           │       │   ├── CopyShader.js
+│   │   │           │       │   ├── DepthLimitedBlurShader.js
+│   │   │           │       │   ├── DigitalGlitch.js
+│   │   │           │       │   ├── DOFMipMapShader.js
+│   │   │           │       │   ├── DotScreenShader.js
+│   │   │           │       │   ├── ExposureShader.js
+│   │   │           │       │   ├── FilmShader.js
+│   │   │           │       │   ├── FocusShader.js
+│   │   │           │       │   ├── FreiChenShader.js
+│   │   │           │       │   ├── FXAAShader.js
+│   │   │           │       │   ├── GammaCorrectionShader.js
+│   │   │           │       │   ├── GTAOShader.js
+│   │   │           │       │   ├── HalftoneShader.js
+│   │   │           │       │   ├── HorizontalBlurShader.js
+│   │   │           │       │   ├── HorizontalTiltShiftShader.js
+│   │   │           │       │   ├── HueSaturationShader.js
+│   │   │           │       │   ├── KaleidoShader.js
+│   │   │           │       │   ├── LuminosityHighPassShader.js
+│   │   │           │       │   ├── LuminosityShader.js
+│   │   │           │       │   ├── MirrorShader.js
+│   │   │           │       │   ├── NormalMapShader.js
+│   │   │           │       │   ├── OutputShader.js
+│   │   │           │       │   ├── PoissonDenoiseShader.js
+│   │   │           │       │   ├── RGBShiftShader.js
+│   │   │           │       │   ├── SAOShader.js
+│   │   │           │       │   ├── SepiaShader.js
+│   │   │           │       │   ├── SMAAShader.js
+│   │   │           │       │   ├── SobelOperatorShader.js
+│   │   │           │       │   ├── SSAOShader.js
+│   │   │           │       │   ├── SSRShader.js
+│   │   │           │       │   ├── SubsurfaceScatteringShader.js
+│   │   │           │       │   ├── TechnicolorShader.js
+│   │   │           │       │   ├── ToonShader.js
+│   │   │           │       │   ├── TriangleBlurShader.js
+│   │   │           │       │   ├── UnpackDepthRGBAShader.js
+│   │   │           │       │   ├── VelocityShader.js
+│   │   │           │       │   ├── VerticalBlurShader.js
+│   │   │           │       │   ├── VerticalTiltShiftShader.js
+│   │   │           │       │   ├── VignetteShader.js
+│   │   │           │       │   ├── VolumeShader.js
+│   │   │           │       │   └── WaterRefractionShader.js
+│   │   │           │       ├── textures
+│   │   │           │       │   └── FlakesTexture.js
+│   │   │           │       ├── transpiler
+│   │   │           │       │   ├── AST.js
+│   │   │           │       │   ├── GLSLDecoder.js
+│   │   │           │       │   ├── Linker.js
+│   │   │           │       │   ├── ShaderToyDecoder.js
+│   │   │           │       │   ├── Transpiler.js
+│   │   │           │       │   ├── TranspilerUtils.js
+│   │   │           │       │   ├── TSLEncoder.js
+│   │   │           │       │   └── WGSLEncoder.js
+│   │   │           │       ├── tsl
+│   │   │           │       │   ├── display
+│   │   │           │       │   │   ├── AfterImageNode.js
+│   │   │           │       │   │   ├── AnaglyphPassNode.js
+│   │   │           │       │   │   ├── AnamorphicNode.js
+│   │   │           │       │   │   ├── BilateralBlurNode.js
+│   │   │           │       │   │   ├── BleachBypass.js
+│   │   │           │       │   │   ├── BloomNode.js
+│   │   │           │       │   │   ├── boxBlur.js
+│   │   │           │       │   │   ├── ChromaticAberrationNode.js
+│   │   │           │       │   │   ├── CRT.js
+│   │   │           │       │   │   ├── DenoiseNode.js
+│   │   │           │       │   │   ├── depthAwareBlend.js
+│   │   │           │       │   │   ├── DepthOfFieldNode.js
+│   │   │           │       │   │   ├── DotScreenNode.js
+│   │   │           │       │   │   ├── FilmNode.js
+│   │   │           │       │   │   ├── FXAANode.js
+│   │   │           │       │   │   ├── GaussianBlurNode.js
+│   │   │           │       │   │   ├── GodraysNode.js
+│   │   │           │       │   │   ├── GTAONode.js
+│   │   │           │       │   │   ├── hashBlur.js
+│   │   │           │       │   │   ├── LensflareNode.js
+│   │   │           │       │   │   ├── Lut3DNode.js
+│   │   │           │       │   │   ├── MotionBlur.js
+│   │   │           │       │   │   ├── OutlineNode.js
+│   │   │           │       │   │   ├── ParallaxBarrierPassNode.js
+│   │   │           │       │   │   ├── PixelationPassNode.js
+│   │   │           │       │   │   ├── radialBlur.js
+│   │   │           │       │   │   ├── RetroPassNode.js
+│   │   │           │       │   │   ├── RGBShiftNode.js
+│   │   │           │       │   │   ├── Sepia.js
+│   │   │           │       │   │   ├── Shape.js
+│   │   │           │       │   │   ├── SMAANode.js
+│   │   │           │       │   │   ├── SobelOperatorNode.js
+│   │   │           │       │   │   ├── SSAAPassNode.js
+│   │   │           │       │   │   ├── SSGINode.js
+│   │   │           │       │   │   ├── SSRNode.js
+│   │   │           │       │   │   ├── SSSNode.js
+│   │   │           │       │   │   ├── StereoCompositePassNode.js
+│   │   │           │       │   │   ├── StereoPassNode.js
+│   │   │           │       │   │   ├── TRAANode.js
+│   │   │           │       │   │   └── TransitionNode.js
+│   │   │           │       │   ├── lighting
+│   │   │           │       │   │   └── TiledLightsNode.js
+│   │   │           │       │   ├── math
+│   │   │           │       │   │   └── Bayer.js
+│   │   │           │       │   ├── shadows
+│   │   │           │       │   │   ├── TileShadowNodeHelper.js
+│   │   │           │       │   │   └── TileShadowNode.js
+│   │   │           │       │   └── utils
+│   │   │           │       │       └── Raymarching.js
+│   │   │           │       ├── utils
+│   │   │           │       │   ├── BufferGeometryUtils.js
+│   │   │           │       │   ├── CameraUtils.js
+│   │   │           │       │   ├── GeometryCompressionUtils.js
+│   │   │           │       │   ├── GeometryUtils.js
+│   │   │           │       │   ├── LDrawUtils.js
+│   │   │           │       │   ├── SceneOptimizer.js
+│   │   │           │       │   ├── SceneUtils.js
+│   │   │           │       │   ├── ShadowMapViewerGPU.js
+│   │   │           │       │   ├── ShadowMapViewer.js
+│   │   │           │       │   ├── SkeletonUtils.js
+│   │   │           │       │   ├── SortUtils.js
+│   │   │           │       │   ├── UVsDebug.js
+│   │   │           │       │   ├── WebGLTextureUtils.js
+│   │   │           │       │   ├── WebGPUTextureUtils.js
+│   │   │           │       │   └── WorkerPool.js
+│   │   │           │       └── webxr
+│   │   │           │           ├── ARButton.js
+│   │   │           │           ├── OculusHandModel.js
+│   │   │           │           ├── OculusHandPointerModel.js
+│   │   │           │           ├── Text2D.js
+│   │   │           │           ├── VRButton.js
+│   │   │           │           ├── XRButton.js
+│   │   │           │           ├── XRControllerModelFactory.js
+│   │   │           │           ├── XREstimatedLight.js
+│   │   │           │           ├── XRHandMeshModel.js
+│   │   │           │           ├── XRHandModelFactory.js
+│   │   │           │           ├── XRHandPrimitiveModel.js
+│   │   │           │           └── XRPlanes.js
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           ├── README.md
+│   │   │           └── src
+│   │   │               ├── animation
+│   │   │               │   ├── AnimationAction.js
+│   │   │               │   ├── AnimationClip.js
+│   │   │               │   ├── AnimationMixer.js
+│   │   │               │   ├── AnimationObjectGroup.js
+│   │   │               │   ├── AnimationUtils.js
+│   │   │               │   ├── KeyframeTrack.js
+│   │   │               │   ├── PropertyBinding.js
+│   │   │               │   ├── PropertyMixer.js
+│   │   │               │   └── tracks
+│   │   │               │       ├── BooleanKeyframeTrack.js
+│   │   │               │       ├── ColorKeyframeTrack.js
+│   │   │               │       ├── NumberKeyframeTrack.js
+│   │   │               │       ├── QuaternionKeyframeTrack.js
+│   │   │               │       ├── StringKeyframeTrack.js
+│   │   │               │       └── VectorKeyframeTrack.js
+│   │   │               ├── audio
+│   │   │               │   ├── AudioAnalyser.js
+│   │   │               │   ├── AudioContext.js
+│   │   │               │   ├── Audio.js
+│   │   │               │   ├── AudioListener.js
+│   │   │               │   └── PositionalAudio.js
+│   │   │               ├── cameras
+│   │   │               │   ├── ArrayCamera.js
+│   │   │               │   ├── Camera.js
+│   │   │               │   ├── CubeCamera.js
+│   │   │               │   ├── OrthographicCamera.js
+│   │   │               │   ├── PerspectiveCamera.js
+│   │   │               │   └── StereoCamera.js
+│   │   │               ├── constants.js
+│   │   │               ├── core
+│   │   │               │   ├── BufferAttribute.js
+│   │   │               │   ├── BufferGeometry.js
+│   │   │               │   ├── Clock.js
+│   │   │               │   ├── EventDispatcher.js
+│   │   │               │   ├── GLBufferAttribute.js
+│   │   │               │   ├── InstancedBufferAttribute.js
+│   │   │               │   ├── InstancedBufferGeometry.js
+│   │   │               │   ├── InstancedInterleavedBuffer.js
+│   │   │               │   ├── InterleavedBufferAttribute.js
+│   │   │               │   ├── InterleavedBuffer.js
+│   │   │               │   ├── Layers.js
+│   │   │               │   ├── Object3D.js
+│   │   │               │   ├── Raycaster.js
+│   │   │               │   ├── RenderTarget3D.js
+│   │   │               │   ├── RenderTarget.js
+│   │   │               │   ├── Timer.js
+│   │   │               │   ├── Uniform.js
+│   │   │               │   └── UniformsGroup.js
+│   │   │               ├── extras
+│   │   │               │   ├── Controls.js
+│   │   │               │   ├── core
+│   │   │               │   │   ├── Curve.js
+│   │   │               │   │   ├── CurvePath.js
+│   │   │               │   │   ├── Interpolations.js
+│   │   │               │   │   ├── Path.js
+│   │   │               │   │   ├── Shape.js
+│   │   │               │   │   └── ShapePath.js
+│   │   │               │   ├── curves
+│   │   │               │   │   ├── ArcCurve.js
+│   │   │               │   │   ├── CatmullRomCurve3.js
+│   │   │               │   │   ├── CubicBezierCurve3.js
+│   │   │               │   │   ├── CubicBezierCurve.js
+│   │   │               │   │   ├── Curves.js
+│   │   │               │   │   ├── EllipseCurve.js
+│   │   │               │   │   ├── LineCurve3.js
+│   │   │               │   │   ├── LineCurve.js
+│   │   │               │   │   ├── QuadraticBezierCurve3.js
+│   │   │               │   │   ├── QuadraticBezierCurve.js
+│   │   │               │   │   └── SplineCurve.js
+│   │   │               │   ├── DataUtils.js
+│   │   │               │   ├── Earcut.js
+│   │   │               │   ├── ImageUtils.js
+│   │   │               │   ├── lib
+│   │   │               │   │   └── earcut.js
+│   │   │               │   ├── PMREMGenerator.js
+│   │   │               │   ├── ShapeUtils.js
+│   │   │               │   └── TextureUtils.js
+│   │   │               ├── geometries
+│   │   │               │   ├── BoxGeometry.js
+│   │   │               │   ├── CapsuleGeometry.js
+│   │   │               │   ├── CircleGeometry.js
+│   │   │               │   ├── ConeGeometry.js
+│   │   │               │   ├── CylinderGeometry.js
+│   │   │               │   ├── DodecahedronGeometry.js
+│   │   │               │   ├── EdgesGeometry.js
+│   │   │               │   ├── ExtrudeGeometry.js
+│   │   │               │   ├── Geometries.js
+│   │   │               │   ├── IcosahedronGeometry.js
+│   │   │               │   ├── LatheGeometry.js
+│   │   │               │   ├── OctahedronGeometry.js
+│   │   │               │   ├── PlaneGeometry.js
+│   │   │               │   ├── PolyhedronGeometry.js
+│   │   │               │   ├── RingGeometry.js
+│   │   │               │   ├── ShapeGeometry.js
+│   │   │               │   ├── SphereGeometry.js
+│   │   │               │   ├── TetrahedronGeometry.js
+│   │   │               │   ├── TorusGeometry.js
+│   │   │               │   ├── TorusKnotGeometry.js
+│   │   │               │   ├── TubeGeometry.js
+│   │   │               │   └── WireframeGeometry.js
+│   │   │               ├── helpers
+│   │   │               │   ├── ArrowHelper.js
+│   │   │               │   ├── AxesHelper.js
+│   │   │               │   ├── Box3Helper.js
+│   │   │               │   ├── BoxHelper.js
+│   │   │               │   ├── CameraHelper.js
+│   │   │               │   ├── DirectionalLightHelper.js
+│   │   │               │   ├── GridHelper.js
+│   │   │               │   ├── HemisphereLightHelper.js
+│   │   │               │   ├── PlaneHelper.js
+│   │   │               │   ├── PointLightHelper.js
+│   │   │               │   ├── PolarGridHelper.js
+│   │   │               │   ├── SkeletonHelper.js
+│   │   │               │   └── SpotLightHelper.js
+│   │   │               ├── lights
+│   │   │               │   ├── AmbientLight.js
+│   │   │               │   ├── DirectionalLight.js
+│   │   │               │   ├── DirectionalLightShadow.js
+│   │   │               │   ├── HemisphereLight.js
+│   │   │               │   ├── Light.js
+│   │   │               │   ├── LightProbe.js
+│   │   │               │   ├── LightShadow.js
+│   │   │               │   ├── PointLight.js
+│   │   │               │   ├── PointLightShadow.js
+│   │   │               │   ├── RectAreaLight.js
+│   │   │               │   ├── SpotLight.js
+│   │   │               │   ├── SpotLightShadow.js
+│   │   │               │   └── webgpu
+│   │   │               │       ├── IESSpotLight.js
+│   │   │               │       └── ProjectorLight.js
+│   │   │               ├── loaders
+│   │   │               │   ├── AnimationLoader.js
+│   │   │               │   ├── AudioLoader.js
+│   │   │               │   ├── BufferGeometryLoader.js
+│   │   │               │   ├── Cache.js
+│   │   │               │   ├── CompressedTextureLoader.js
+│   │   │               │   ├── CubeTextureLoader.js
+│   │   │               │   ├── DataTextureLoader.js
+│   │   │               │   ├── FileLoader.js
+│   │   │               │   ├── ImageBitmapLoader.js
+│   │   │               │   ├── ImageLoader.js
+│   │   │               │   ├── Loader.js
+│   │   │               │   ├── LoaderUtils.js
+│   │   │               │   ├── LoadingManager.js
+│   │   │               │   ├── MaterialLoader.js
+│   │   │               │   ├── nodes
+│   │   │               │   │   ├── NodeLoader.js
+│   │   │               │   │   ├── NodeMaterialLoader.js
+│   │   │               │   │   └── NodeObjectLoader.js
+│   │   │               │   ├── ObjectLoader.js
+│   │   │               │   └── TextureLoader.js
+│   │   │               ├── materials
+│   │   │               │   ├── LineBasicMaterial.js
+│   │   │               │   ├── LineDashedMaterial.js
+│   │   │               │   ├── Material.js
+│   │   │               │   ├── Materials.js
+│   │   │               │   ├── MeshBasicMaterial.js
+│   │   │               │   ├── MeshDepthMaterial.js
+│   │   │               │   ├── MeshDistanceMaterial.js
+│   │   │               │   ├── MeshLambertMaterial.js
+│   │   │               │   ├── MeshMatcapMaterial.js
+│   │   │               │   ├── MeshNormalMaterial.js
+│   │   │               │   ├── MeshPhongMaterial.js
+│   │   │               │   ├── MeshPhysicalMaterial.js
+│   │   │               │   ├── MeshStandardMaterial.js
+│   │   │               │   ├── MeshToonMaterial.js
+│   │   │               │   ├── nodes
+│   │   │               │   │   ├── Line2NodeMaterial.js
+│   │   │               │   │   ├── LineBasicNodeMaterial.js
+│   │   │               │   │   ├── LineDashedNodeMaterial.js
+│   │   │               │   │   ├── manager
+│   │   │               │   │   │   └── NodeMaterialObserver.js
+│   │   │               │   │   ├── MeshBasicNodeMaterial.js
+│   │   │               │   │   ├── MeshLambertNodeMaterial.js
+│   │   │               │   │   ├── MeshMatcapNodeMaterial.js
+│   │   │               │   │   ├── MeshNormalNodeMaterial.js
+│   │   │               │   │   ├── MeshPhongNodeMaterial.js
+│   │   │               │   │   ├── MeshPhysicalNodeMaterial.js
+│   │   │               │   │   ├── MeshSSSNodeMaterial.js
+│   │   │               │   │   ├── MeshStandardNodeMaterial.js
+│   │   │               │   │   ├── MeshToonNodeMaterial.js
+│   │   │               │   │   ├── NodeMaterial.js
+│   │   │               │   │   ├── NodeMaterials.js
+│   │   │               │   │   ├── PointsNodeMaterial.js
+│   │   │               │   │   ├── ShadowNodeMaterial.js
+│   │   │               │   │   ├── SpriteNodeMaterial.js
+│   │   │               │   │   └── VolumeNodeMaterial.js
+│   │   │               │   ├── PointsMaterial.js
+│   │   │               │   ├── RawShaderMaterial.js
+│   │   │               │   ├── ShaderMaterial.js
+│   │   │               │   ├── ShadowMaterial.js
+│   │   │               │   └── SpriteMaterial.js
+│   │   │               ├── math
+│   │   │               │   ├── Box2.js
+│   │   │               │   ├── Box3.js
+│   │   │               │   ├── Color.js
+│   │   │               │   ├── ColorManagement.js
+│   │   │               │   ├── Cylindrical.js
+│   │   │               │   ├── Euler.js
+│   │   │               │   ├── FrustumArray.js
+│   │   │               │   ├── Frustum.js
+│   │   │               │   ├── Interpolant.js
+│   │   │               │   ├── interpolants
+│   │   │               │   │   ├── BezierInterpolant.js
+│   │   │               │   │   ├── CubicInterpolant.js
+│   │   │               │   │   ├── DiscreteInterpolant.js
+│   │   │               │   │   ├── LinearInterpolant.js
+│   │   │               │   │   └── QuaternionLinearInterpolant.js
+│   │   │               │   ├── Line3.js
+│   │   │               │   ├── MathUtils.js
+│   │   │               │   ├── Matrix2.js
+│   │   │               │   ├── Matrix3.js
+│   │   │               │   ├── Matrix4.js
+│   │   │               │   ├── Plane.js
+│   │   │               │   ├── Quaternion.js
+│   │   │               │   ├── Ray.js
+│   │   │               │   ├── Sphere.js
+│   │   │               │   ├── SphericalHarmonics3.js
+│   │   │               │   ├── Spherical.js
+│   │   │               │   ├── Triangle.js
+│   │   │               │   ├── Vector2.js
+│   │   │               │   ├── Vector3.js
+│   │   │               │   └── Vector4.js
+│   │   │               ├── nodes
+│   │   │               │   ├── accessors
+│   │   │               │   │   ├── AccessorsUtils.js
+│   │   │               │   │   ├── Arrays.js
+│   │   │               │   │   ├── BatchNode.js
+│   │   │               │   │   ├── Bitangent.js
+│   │   │               │   │   ├── BufferAttributeNode.js
+│   │   │               │   │   ├── BufferNode.js
+│   │   │               │   │   ├── BuiltinNode.js
+│   │   │               │   │   ├── Camera.js
+│   │   │               │   │   ├── ClippingNode.js
+│   │   │               │   │   ├── CubeTextureNode.js
+│   │   │               │   │   ├── InstancedMeshNode.js
+│   │   │               │   │   ├── InstanceNode.js
+│   │   │               │   │   ├── Lights.js
+│   │   │               │   │   ├── MaterialNode.js
+│   │   │               │   │   ├── MaterialProperties.js
+│   │   │               │   │   ├── MaterialReferenceNode.js
+│   │   │               │   │   ├── ModelNode.js
+│   │   │               │   │   ├── ModelViewProjectionNode.js
+│   │   │               │   │   ├── MorphNode.js
+│   │   │               │   │   ├── Normal.js
+│   │   │               │   │   ├── Object3DNode.js
+│   │   │               │   │   ├── PointUVNode.js
+│   │   │               │   │   ├── Position.js
+│   │   │               │   │   ├── ReferenceBaseNode.js
+│   │   │               │   │   ├── ReferenceNode.js
+│   │   │               │   │   ├── ReflectVector.js
+│   │   │               │   │   ├── RendererReferenceNode.js
+│   │   │               │   │   ├── SceneProperties.js
+│   │   │               │   │   ├── SkinningNode.js
+│   │   │               │   │   ├── StorageBufferNode.js
+│   │   │               │   │   ├── StorageTextureNode.js
+│   │   │               │   │   ├── Tangent.js
+│   │   │               │   │   ├── TangentUtils.js
+│   │   │               │   │   ├── Texture3DNode.js
+│   │   │               │   │   ├── TextureBicubic.js
+│   │   │               │   │   ├── TextureNode.js
+│   │   │               │   │   ├── TextureSizeNode.js
+│   │   │               │   │   ├── UniformArrayNode.js
+│   │   │               │   │   ├── UserDataNode.js
+│   │   │               │   │   ├── UV.js
+│   │   │               │   │   ├── VelocityNode.js
+│   │   │               │   │   └── VertexColorNode.js
+│   │   │               │   ├── code
+│   │   │               │   │   ├── CodeNode.js
+│   │   │               │   │   ├── ExpressionNode.js
+│   │   │               │   │   ├── FunctionCallNode.js
+│   │   │               │   │   └── FunctionNode.js
+│   │   │               │   ├── core
+│   │   │               │   │   ├── ArrayNode.js
+│   │   │               │   │   ├── AssignNode.js
+│   │   │               │   │   ├── AttributeNode.js
+│   │   │               │   │   ├── BypassNode.js
+│   │   │               │   │   ├── constants.js
+│   │   │               │   │   ├── ConstNode.js
+│   │   │               │   │   ├── ContextNode.js
+│   │   │               │   │   ├── IndexNode.js
+│   │   │               │   │   ├── InputNode.js
+│   │   │               │   │   ├── InspectorNode.js
+│   │   │               │   │   ├── IsolateNode.js
+│   │   │               │   │   ├── LightingModel.js
+│   │   │               │   │   ├── MRTNode.js
+│   │   │               │   │   ├── NodeAttribute.js
+│   │   │               │   │   ├── NodeBuilder.js
+│   │   │               │   │   ├── NodeCache.js
+│   │   │               │   │   ├── NodeCode.js
+│   │   │               │   │   ├── NodeError.js
+│   │   │               │   │   ├── NodeFrame.js
+│   │   │               │   │   ├── NodeFunctionInput.js
+│   │   │               │   │   ├── NodeFunction.js
+│   │   │               │   │   ├── Node.js
+│   │   │               │   │   ├── NodeParser.js
+│   │   │               │   │   ├── NodeUniform.js
+│   │   │               │   │   ├── NodeUtils.js
+│   │   │               │   │   ├── NodeVar.js
+│   │   │               │   │   ├── NodeVarying.js
+│   │   │               │   │   ├── OutputStructNode.js
+│   │   │               │   │   ├── ParameterNode.js
+│   │   │               │   │   ├── PropertyNode.js
+│   │   │               │   │   ├── StackNode.js
+│   │   │               │   │   ├── StackTrace.js
+│   │   │               │   │   ├── StructNode.js
+│   │   │               │   │   ├── StructType.js
+│   │   │               │   │   ├── StructTypeNode.js
+│   │   │               │   │   ├── SubBuildNode.js
+│   │   │               │   │   ├── TempNode.js
+│   │   │               │   │   ├── UniformGroupNode.js
+│   │   │               │   │   ├── UniformNode.js
+│   │   │               │   │   ├── VarNode.js
+│   │   │               │   │   └── VaryingNode.js
+│   │   │               │   ├── display
+│   │   │               │   │   ├── BlendModes.js
+│   │   │               │   │   ├── BumpMapNode.js
+│   │   │               │   │   ├── ColorAdjustment.js
+│   │   │               │   │   ├── ColorSpaceFunctions.js
+│   │   │               │   │   ├── ColorSpaceNode.js
+│   │   │               │   │   ├── FrontFacingNode.js
+│   │   │               │   │   ├── NormalMapNode.js
+│   │   │               │   │   ├── PassNode.js
+│   │   │               │   │   ├── RenderOutputNode.js
+│   │   │               │   │   ├── ScreenNode.js
+│   │   │               │   │   ├── ToneMappingFunctions.js
+│   │   │               │   │   ├── ToneMappingNode.js
+│   │   │               │   │   ├── ToonOutlinePassNode.js
+│   │   │               │   │   ├── ViewportDepthNode.js
+│   │   │               │   │   ├── ViewportDepthTextureNode.js
+│   │   │               │   │   ├── ViewportSharedTextureNode.js
+│   │   │               │   │   └── ViewportTextureNode.js
+│   │   │               │   ├── fog
+│   │   │               │   │   └── Fog.js
+│   │   │               │   ├── functions
+│   │   │               │   │   ├── BasicLightingModel.js
+│   │   │               │   │   ├── BSDF
+│   │   │               │   │   │   ├── BRDF_GGX.js
+│   │   │               │   │   │   ├── BRDF_GGX_Multiscatter.js
+│   │   │               │   │   │   ├── BRDF_Lambert.js
+│   │   │               │   │   │   ├── BRDF_Sheen.js
+│   │   │               │   │   │   ├── DFGLUT.js
+│   │   │               │   │   │   ├── D_GGX_Anisotropic.js
+│   │   │               │   │   │   ├── D_GGX.js
+│   │   │               │   │   │   ├── EnvironmentBRDF.js
+│   │   │               │   │   │   ├── F_Schlick.js
+│   │   │               │   │   │   ├── LTC.js
+│   │   │               │   │   │   ├── Schlick_to_F0.js
+│   │   │               │   │   │   ├── V_GGX_SmithCorrelated_Anisotropic.js
+│   │   │               │   │   │   └── V_GGX_SmithCorrelated.js
+│   │   │               │   │   ├── material
+│   │   │               │   │   │   ├── getAlphaHashThreshold.js
+│   │   │               │   │   │   ├── getGeometryRoughness.js
+│   │   │               │   │   │   ├── getParallaxCorrectNormal.js
+│   │   │               │   │   │   ├── getRoughness.js
+│   │   │               │   │   │   └── getShIrradianceAt.js
+│   │   │               │   │   ├── PhongLightingModel.js
+│   │   │               │   │   ├── PhysicalLightingModel.js
+│   │   │               │   │   ├── ShadowMaskModel.js
+│   │   │               │   │   ├── ToonLightingModel.js
+│   │   │               │   │   └── VolumetricLightingModel.js
+│   │   │               │   ├── geometry
+│   │   │               │   │   └── RangeNode.js
+│   │   │               │   ├── gpgpu
+│   │   │               │   │   ├── AtomicFunctionNode.js
+│   │   │               │   │   ├── BarrierNode.js
+│   │   │               │   │   ├── ComputeBuiltinNode.js
+│   │   │               │   │   ├── ComputeNode.js
+│   │   │               │   │   ├── SubgroupFunctionNode.js
+│   │   │               │   │   └── WorkgroupInfoNode.js
+│   │   │               │   ├── lighting
+│   │   │               │   │   ├── AmbientLightNode.js
+│   │   │               │   │   ├── AnalyticLightNode.js
+│   │   │               │   │   ├── AONode.js
+│   │   │               │   │   ├── BasicEnvironmentNode.js
+│   │   │               │   │   ├── BasicLightMapNode.js
+│   │   │               │   │   ├── DirectionalLightNode.js
+│   │   │               │   │   ├── EnvironmentNode.js
+│   │   │               │   │   ├── HemisphereLightNode.js
+│   │   │               │   │   ├── IESSpotLightNode.js
+│   │   │               │   │   ├── IrradianceNode.js
+│   │   │               │   │   ├── LightingContextNode.js
+│   │   │               │   │   ├── LightingNode.js
+│   │   │               │   │   ├── LightProbeNode.js
+│   │   │               │   │   ├── LightsNode.js
+│   │   │               │   │   ├── LightUtils.js
+│   │   │               │   │   ├── PointLightNode.js
+│   │   │               │   │   ├── PointShadowNode.js
+│   │   │               │   │   ├── ProjectorLightNode.js
+│   │   │               │   │   ├── RectAreaLightNode.js
+│   │   │               │   │   ├── ShadowBaseNode.js
+│   │   │               │   │   ├── ShadowFilterNode.js
+│   │   │               │   │   ├── ShadowNode.js
+│   │   │               │   │   └── SpotLightNode.js
+│   │   │               │   ├── materialx
+│   │   │               │   │   ├── DISCLAIMER.md
+│   │   │               │   │   ├── lib
+│   │   │               │   │   │   ├── mx_hsv.js
+│   │   │               │   │   │   ├── mx_noise.js
+│   │   │               │   │   │   └── mx_transform_color.js
+│   │   │               │   │   └── MaterialXNodes.js
+│   │   │               │   ├── math
+│   │   │               │   │   ├── BitcastNode.js
+│   │   │               │   │   ├── BitcountNode.js
+│   │   │               │   │   ├── ConditionalNode.js
+│   │   │               │   │   ├── Hash.js
+│   │   │               │   │   ├── MathNode.js
+│   │   │               │   │   ├── MathUtils.js
+│   │   │               │   │   ├── OperatorNode.js
+│   │   │               │   │   ├── PackFloatNode.js
+│   │   │               │   │   ├── TriNoise3D.js
+│   │   │               │   │   └── UnpackFloatNode.js
+│   │   │               │   ├── Nodes.js
+│   │   │               │   ├── parsers
+│   │   │               │   │   ├── GLSLNodeFunction.js
+│   │   │               │   │   └── GLSLNodeParser.js
+│   │   │               │   ├── pmrem
+│   │   │               │   │   ├── PMREMNode.js
+│   │   │               │   │   └── PMREMUtils.js
+│   │   │               │   ├── procedural
+│   │   │               │   │   └── Checker.js
+│   │   │               │   ├── shapes
+│   │   │               │   │   └── Shapes.js
+│   │   │               │   ├── tsl
+│   │   │               │   │   ├── TSLBase.js
+│   │   │               │   │   └── TSLCore.js
+│   │   │               │   ├── TSL.js
+│   │   │               │   └── utils
+│   │   │               │       ├── ArrayElementNode.js
+│   │   │               │       ├── ConvertNode.js
+│   │   │               │       ├── CubeMapNode.js
+│   │   │               │       ├── DebugNode.js
+│   │   │               │       ├── Discard.js
+│   │   │               │       ├── EquirectUV.js
+│   │   │               │       ├── EventNode.js
+│   │   │               │       ├── FlipNode.js
+│   │   │               │       ├── FunctionOverloadingNode.js
+│   │   │               │       ├── JoinNode.js
+│   │   │               │       ├── LoopNode.js
+│   │   │               │       ├── MatcapUV.js
+│   │   │               │       ├── MaxMipLevelNode.js
+│   │   │               │       ├── MemberNode.js
+│   │   │               │       ├── Oscillators.js
+│   │   │               │       ├── Packing.js
+│   │   │               │       ├── PostProcessingUtils.js
+│   │   │               │       ├── ReflectorNode.js
+│   │   │               │       ├── RemapNode.js
+│   │   │               │       ├── RotateNode.js
+│   │   │               │       ├── RTTNode.js
+│   │   │               │       ├── SampleNode.js
+│   │   │               │       ├── SetNode.js
+│   │   │               │       ├── SplitNode.js
+│   │   │               │       ├── SpriteSheetUV.js
+│   │   │               │       ├── SpriteUtils.js
+│   │   │               │       ├── StorageArrayElementNode.js
+│   │   │               │       ├── Timer.js
+│   │   │               │       ├── TriplanarTextures.js
+│   │   │               │       ├── UVUtils.js
+│   │   │               │       └── ViewportUtils.js
+│   │   │               ├── objects
+│   │   │               │   ├── BatchedMesh.js
+│   │   │               │   ├── Bone.js
+│   │   │               │   ├── ClippingGroup.js
+│   │   │               │   ├── Group.js
+│   │   │               │   ├── InstancedMesh.js
+│   │   │               │   ├── Line.js
+│   │   │               │   ├── LineLoop.js
+│   │   │               │   ├── LineSegments.js
+│   │   │               │   ├── LOD.js
+│   │   │               │   ├── Mesh.js
+│   │   │               │   ├── Points.js
+│   │   │               │   ├── Skeleton.js
+│   │   │               │   ├── SkinnedMesh.js
+│   │   │               │   └── Sprite.js
+│   │   │               ├── renderers
+│   │   │               │   ├── common
+│   │   │               │   │   ├── Animation.js
+│   │   │               │   │   ├── Attributes.js
+│   │   │               │   │   ├── Backend.js
+│   │   │               │   │   ├── Background.js
+│   │   │               │   │   ├── BindGroup.js
+│   │   │               │   │   ├── Binding.js
+│   │   │               │   │   ├── Bindings.js
+│   │   │               │   │   ├── BlendMode.js
+│   │   │               │   │   ├── Buffer.js
+│   │   │               │   │   ├── BufferUtils.js
+│   │   │               │   │   ├── BundleGroup.js
+│   │   │               │   │   ├── CanvasTarget.js
+│   │   │               │   │   ├── ChainMap.js
+│   │   │               │   │   ├── ClippingContext.js
+│   │   │               │   │   ├── Color4.js
+│   │   │               │   │   ├── ComputePipeline.js
+│   │   │               │   │   ├── Constants.js
+│   │   │               │   │   ├── CubeRenderTarget.js
+│   │   │               │   │   ├── DataMap.js
+│   │   │               │   │   ├── extras
+│   │   │               │   │   │   └── PMREMGenerator.js
+│   │   │               │   │   ├── Geometries.js
+│   │   │               │   │   ├── IndirectStorageBufferAttribute.js
+│   │   │               │   │   ├── Info.js
+│   │   │               │   │   ├── InspectorBase.js
+│   │   │               │   │   ├── Lighting.js
+│   │   │               │   │   ├── nodes
+│   │   │               │   │   │   ├── NodeBuilderState.js
+│   │   │               │   │   │   ├── NodeLibrary.js
+│   │   │               │   │   │   ├── NodeManager.js
+│   │   │               │   │   │   ├── NodeSampledTexture.js
+│   │   │               │   │   │   ├── NodeSampler.js
+│   │   │               │   │   │   ├── NodeStorageBuffer.js
+│   │   │               │   │   │   ├── NodeUniformBuffer.js
+│   │   │               │   │   │   ├── NodeUniform.js
+│   │   │               │   │   │   └── NodeUniformsGroup.js
+│   │   │               │   │   ├── Pipeline.js
+│   │   │               │   │   ├── Pipelines.js
+│   │   │               │   │   ├── PostProcessing.js
+│   │   │               │   │   ├── ProgrammableStage.js
+│   │   │               │   │   ├── QuadMesh.js
+│   │   │               │   │   ├── RenderBundle.js
+│   │   │               │   │   ├── RenderBundles.js
+│   │   │               │   │   ├── RenderContext.js
+│   │   │               │   │   ├── RenderContexts.js
+│   │   │               │   │   ├── Renderer.js
+│   │   │               │   │   ├── RendererUtils.js
+│   │   │               │   │   ├── RenderList.js
+│   │   │               │   │   ├── RenderLists.js
+│   │   │               │   │   ├── RenderObject.js
+│   │   │               │   │   ├── RenderObjectPipeline.js
+│   │   │               │   │   ├── RenderObjects.js
+│   │   │               │   │   ├── RenderPipeline.js
+│   │   │               │   │   ├── SampledTexture.js
+│   │   │               │   │   ├── Sampler.js
+│   │   │               │   │   ├── Storage3DTexture.js
+│   │   │               │   │   ├── StorageArrayTexture.js
+│   │   │               │   │   ├── StorageBufferAttribute.js
+│   │   │               │   │   ├── StorageBuffer.js
+│   │   │               │   │   ├── StorageInstancedBufferAttribute.js
+│   │   │               │   │   ├── StorageTexture.js
+│   │   │               │   │   ├── Textures.js
+│   │   │               │   │   ├── TimestampQueryPool.js
+│   │   │               │   │   ├── UniformBuffer.js
+│   │   │               │   │   ├── Uniform.js
+│   │   │               │   │   ├── UniformsGroup.js
+│   │   │               │   │   ├── XRManager.js
+│   │   │               │   │   └── XRRenderTarget.js
+│   │   │               │   ├── shaders
+│   │   │               │   │   ├── DFGLUTData.js
+│   │   │               │   │   ├── ShaderChunk
+│   │   │               │   │   │   ├── alphahash_fragment.glsl.js
+│   │   │               │   │   │   ├── alphahash_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── alphamap_fragment.glsl.js
+│   │   │               │   │   │   ├── alphamap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── alphatest_fragment.glsl.js
+│   │   │               │   │   │   ├── alphatest_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── aomap_fragment.glsl.js
+│   │   │               │   │   │   ├── aomap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── batching_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── batching_vertex.glsl.js
+│   │   │               │   │   │   ├── beginnormal_vertex.glsl.js
+│   │   │               │   │   │   ├── begin_vertex.glsl.js
+│   │   │               │   │   │   ├── bsdfs.glsl.js
+│   │   │               │   │   │   ├── bumpmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── clearcoat_normal_fragment_begin.glsl.js
+│   │   │               │   │   │   ├── clearcoat_normal_fragment_maps.glsl.js
+│   │   │               │   │   │   ├── clearcoat_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── clipping_planes_fragment.glsl.js
+│   │   │               │   │   │   ├── clipping_planes_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── clipping_planes_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── clipping_planes_vertex.glsl.js
+│   │   │               │   │   │   ├── color_fragment.glsl.js
+│   │   │               │   │   │   ├── color_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── color_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── colorspace_fragment.glsl.js
+│   │   │               │   │   │   ├── colorspace_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── color_vertex.glsl.js
+│   │   │               │   │   │   ├── common.glsl.js
+│   │   │               │   │   │   ├── cube_uv_reflection_fragment.glsl.js
+│   │   │               │   │   │   ├── default_fragment.glsl.js
+│   │   │               │   │   │   ├── defaultnormal_vertex.glsl.js
+│   │   │               │   │   │   ├── default_vertex.glsl.js
+│   │   │               │   │   │   ├── displacementmap_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── displacementmap_vertex.glsl.js
+│   │   │               │   │   │   ├── dithering_fragment.glsl.js
+│   │   │               │   │   │   ├── dithering_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── emissivemap_fragment.glsl.js
+│   │   │               │   │   │   ├── emissivemap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── envmap_common_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── envmap_fragment.glsl.js
+│   │   │               │   │   │   ├── envmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── envmap_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── envmap_physical_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── envmap_vertex.glsl.js
+│   │   │               │   │   │   ├── fog_fragment.glsl.js
+│   │   │               │   │   │   ├── fog_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── fog_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── fog_vertex.glsl.js
+│   │   │               │   │   │   ├── gradientmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── iridescence_fragment.glsl.js
+│   │   │               │   │   │   ├── iridescence_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── lightmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_fragment_begin.glsl.js
+│   │   │               │   │   │   ├── lights_fragment_end.glsl.js
+│   │   │               │   │   │   ├── lights_fragment_maps.glsl.js
+│   │   │               │   │   │   ├── lights_lambert_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_lambert_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_pars_begin.glsl.js
+│   │   │               │   │   │   ├── lights_phong_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_phong_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_physical_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_physical_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_toon_fragment.glsl.js
+│   │   │               │   │   │   ├── lights_toon_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── logdepthbuf_fragment.glsl.js
+│   │   │               │   │   │   ├── logdepthbuf_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── logdepthbuf_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── logdepthbuf_vertex.glsl.js
+│   │   │               │   │   │   ├── map_fragment.glsl.js
+│   │   │               │   │   │   ├── map_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── map_particle_fragment.glsl.js
+│   │   │               │   │   │   ├── map_particle_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── metalnessmap_fragment.glsl.js
+│   │   │               │   │   │   ├── metalnessmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── morphcolor_vertex.glsl.js
+│   │   │               │   │   │   ├── morphinstance_vertex.glsl.js
+│   │   │               │   │   │   ├── morphnormal_vertex.glsl.js
+│   │   │               │   │   │   ├── morphtarget_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── morphtarget_vertex.glsl.js
+│   │   │               │   │   │   ├── normal_fragment_begin.glsl.js
+│   │   │               │   │   │   ├── normal_fragment_maps.glsl.js
+│   │   │               │   │   │   ├── normalmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── normal_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── normal_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── normal_vertex.glsl.js
+│   │   │               │   │   │   ├── opaque_fragment.glsl.js
+│   │   │               │   │   │   ├── packing.glsl.js
+│   │   │               │   │   │   ├── premultiplied_alpha_fragment.glsl.js
+│   │   │               │   │   │   ├── project_vertex.glsl.js
+│   │   │               │   │   │   ├── roughnessmap_fragment.glsl.js
+│   │   │               │   │   │   ├── roughnessmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── shadowmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── shadowmap_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── shadowmap_vertex.glsl.js
+│   │   │               │   │   │   ├── shadowmask_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── skinbase_vertex.glsl.js
+│   │   │               │   │   │   ├── skinning_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── skinning_vertex.glsl.js
+│   │   │               │   │   │   ├── skinnormal_vertex.glsl.js
+│   │   │               │   │   │   ├── specularmap_fragment.glsl.js
+│   │   │               │   │   │   ├── specularmap_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── tonemapping_fragment.glsl.js
+│   │   │               │   │   │   ├── tonemapping_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── transmission_fragment.glsl.js
+│   │   │               │   │   │   ├── transmission_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── uv_pars_fragment.glsl.js
+│   │   │               │   │   │   ├── uv_pars_vertex.glsl.js
+│   │   │               │   │   │   ├── uv_vertex.glsl.js
+│   │   │               │   │   │   └── worldpos_vertex.glsl.js
+│   │   │               │   │   ├── ShaderChunk.js
+│   │   │               │   │   ├── ShaderLib
+│   │   │               │   │   │   ├── backgroundCube.glsl.js
+│   │   │               │   │   │   ├── background.glsl.js
+│   │   │               │   │   │   ├── cube.glsl.js
+│   │   │               │   │   │   ├── depth.glsl.js
+│   │   │               │   │   │   ├── distance.glsl.js
+│   │   │               │   │   │   ├── equirect.glsl.js
+│   │   │               │   │   │   ├── linedashed.glsl.js
+│   │   │               │   │   │   ├── meshbasic.glsl.js
+│   │   │               │   │   │   ├── meshlambert.glsl.js
+│   │   │               │   │   │   ├── meshmatcap.glsl.js
+│   │   │               │   │   │   ├── meshnormal.glsl.js
+│   │   │               │   │   │   ├── meshphong.glsl.js
+│   │   │               │   │   │   ├── meshphysical.glsl.js
+│   │   │               │   │   │   ├── meshtoon.glsl.js
+│   │   │               │   │   │   ├── points.glsl.js
+│   │   │               │   │   │   ├── shadow.glsl.js
+│   │   │               │   │   │   ├── sprite.glsl.js
+│   │   │               │   │   │   └── vsm.glsl.js
+│   │   │               │   │   ├── ShaderLib.js
+│   │   │               │   │   ├── UniformsLib.js
+│   │   │               │   │   └── UniformsUtils.js
+│   │   │               │   ├── webgl
+│   │   │               │   │   ├── WebGLAnimation.js
+│   │   │               │   │   ├── WebGLAttributes.js
+│   │   │               │   │   ├── WebGLBackground.js
+│   │   │               │   │   ├── WebGLBindingStates.js
+│   │   │               │   │   ├── WebGLBufferRenderer.js
+│   │   │               │   │   ├── WebGLCapabilities.js
+│   │   │               │   │   ├── WebGLClipping.js
+│   │   │               │   │   ├── WebGLEnvironments.js
+│   │   │               │   │   ├── WebGLExtensions.js
+│   │   │               │   │   ├── WebGLGeometries.js
+│   │   │               │   │   ├── WebGLIndexedBufferRenderer.js
+│   │   │               │   │   ├── WebGLInfo.js
+│   │   │               │   │   ├── WebGLLights.js
+│   │   │               │   │   ├── WebGLMaterials.js
+│   │   │               │   │   ├── WebGLMorphtargets.js
+│   │   │               │   │   ├── WebGLObjects.js
+│   │   │               │   │   ├── WebGLOutput.js
+│   │   │               │   │   ├── WebGLProgram.js
+│   │   │               │   │   ├── WebGLPrograms.js
+│   │   │               │   │   ├── WebGLProperties.js
+│   │   │               │   │   ├── WebGLRenderLists.js
+│   │   │               │   │   ├── WebGLRenderStates.js
+│   │   │               │   │   ├── WebGLShaderCache.js
+│   │   │               │   │   ├── WebGLShader.js
+│   │   │               │   │   ├── WebGLShadowMap.js
+│   │   │               │   │   ├── WebGLState.js
+│   │   │               │   │   ├── WebGLTextures.js
+│   │   │               │   │   ├── WebGLUniformsGroups.js
+│   │   │               │   │   ├── WebGLUniforms.js
+│   │   │               │   │   └── WebGLUtils.js
+│   │   │               │   ├── WebGL3DRenderTarget.js
+│   │   │               │   ├── WebGLArrayRenderTarget.js
+│   │   │               │   ├── WebGLCubeRenderTarget.js
+│   │   │               │   ├── webgl-fallback
+│   │   │               │   │   ├── nodes
+│   │   │               │   │   │   └── GLSLNodeBuilder.js
+│   │   │               │   │   ├── utils
+│   │   │               │   │   │   ├── WebGLAttributeUtils.js
+│   │   │               │   │   │   ├── WebGLCapabilities.js
+│   │   │               │   │   │   ├── WebGLConstants.js
+│   │   │               │   │   │   ├── WebGLExtensions.js
+│   │   │               │   │   │   ├── WebGLState.js
+│   │   │               │   │   │   ├── WebGLTextureUtils.js
+│   │   │               │   │   │   ├── WebGLTimestampQueryPool.js
+│   │   │               │   │   │   └── WebGLUtils.js
+│   │   │               │   │   ├── WebGLBackend.js
+│   │   │               │   │   └── WebGLBufferRenderer.js
+│   │   │               │   ├── WebGLRenderer.js
+│   │   │               │   ├── WebGLRenderTarget.js
+│   │   │               │   ├── webgpu
+│   │   │               │   │   ├── nodes
+│   │   │               │   │   │   ├── BasicNodeLibrary.js
+│   │   │               │   │   │   ├── StandardNodeLibrary.js
+│   │   │               │   │   │   ├── WGSLNodeBuilder.js
+│   │   │               │   │   │   ├── WGSLNodeFunction.js
+│   │   │               │   │   │   └── WGSLNodeParser.js
+│   │   │               │   │   ├── utils
+│   │   │               │   │   │   ├── WebGPUAttributeUtils.js
+│   │   │               │   │   │   ├── WebGPUBindingUtils.js
+│   │   │               │   │   │   ├── WebGPUConstants.js
+│   │   │               │   │   │   ├── WebGPUPipelineUtils.js
+│   │   │               │   │   │   ├── WebGPUTexturePassUtils.js
+│   │   │               │   │   │   ├── WebGPUTextureUtils.js
+│   │   │               │   │   │   ├── WebGPUTimestampQueryPool.js
+│   │   │               │   │   │   └── WebGPUUtils.js
+│   │   │               │   │   ├── WebGPUBackend.js
+│   │   │               │   │   ├── WebGPURenderer.js
+│   │   │               │   │   └── WebGPURenderer.Nodes.js
+│   │   │               │   └── webxr
+│   │   │               │       ├── WebXRController.js
+│   │   │               │       ├── WebXRDepthSensing.js
+│   │   │               │       └── WebXRManager.js
+│   │   │               ├── scenes
+│   │   │               │   ├── FogExp2.js
+│   │   │               │   ├── Fog.js
+│   │   │               │   └── Scene.js
+│   │   │               ├── textures
+│   │   │               │   ├── CanvasTexture.js
+│   │   │               │   ├── CompressedArrayTexture.js
+│   │   │               │   ├── CompressedCubeTexture.js
+│   │   │               │   ├── CompressedTexture.js
+│   │   │               │   ├── CubeDepthTexture.js
+│   │   │               │   ├── CubeTexture.js
+│   │   │               │   ├── Data3DTexture.js
+│   │   │               │   ├── DataArrayTexture.js
+│   │   │               │   ├── DataTexture.js
+│   │   │               │   ├── DepthTexture.js
+│   │   │               │   ├── ExternalTexture.js
+│   │   │               │   ├── FramebufferTexture.js
+│   │   │               │   ├── Source.js
+│   │   │               │   ├── Texture.js
+│   │   │               │   ├── VideoFrameTexture.js
+│   │   │               │   └── VideoTexture.js
+│   │   │               ├── Three.Core.js
+│   │   │               ├── Three.js
+│   │   │               ├── Three.Legacy.js
+│   │   │               ├── Three.TSL.js
+│   │   │               ├── Three.WebGPU.js
+│   │   │               ├── Three.WebGPU.Nodes.js
+│   │   │               └── utils.js
+│   │   ├── tinyglobby@0.2.16
+│   │   │   └── node_modules
+│   │   │       ├── fdir -> ../../fdir@6.5.0_picomatch@4.0.4/node_modules/fdir
+│   │   │       ├── picomatch -> ../../picomatch@4.0.4/node_modules/picomatch
+│   │   │       └── tinyglobby
+│   │   │           ├── dist
+│   │   │           │   ├── index.cjs
+│   │   │           │   ├── index.d.cts
+│   │   │           │   ├── index.d.mts
+│   │   │           │   └── index.mjs
+│   │   │           ├── LICENSE
+│   │   │           ├── package.json
+│   │   │           └── README.md
+│   │   └── vite@8.0.12
+│   │       └── node_modules
+│   │           ├── lightningcss -> ../../lightningcss@1.32.0/node_modules/lightningcss
+│   │           ├── picomatch -> ../../picomatch@4.0.4/node_modules/picomatch
+│   │           ├── postcss -> ../../postcss@8.5.14/node_modules/postcss
+│   │           ├── rolldown -> ../../rolldown@1.0.0/node_modules/rolldown
+│   │           ├── tinyglobby -> ../../tinyglobby@0.2.16/node_modules/tinyglobby
+│   │           └── vite
+│   │               ├── bin
+│   │               │   ├── openChrome.js
+│   │               │   └── vite.js
+│   │               ├── client.d.ts
+│   │               ├── dist
+│   │               │   ├── client
+│   │               │   │   ├── client.mjs
+│   │               │   │   └── env.mjs
+│   │               │   └── node
+│   │               │       ├── chunks
+│   │               │       │   ├── build.js
+│   │               │       │   ├── chunk.js
+│   │               │       │   ├── dist.js
+│   │               │       │   ├── lib.js
+│   │               │       │   ├── logger.js
+│   │               │       │   ├── moduleRunnerTransport.d.ts
+│   │               │       │   ├── node.js
+│   │               │       │   └── postcss-import.js
+│   │               │       ├── cli.js
+│   │               │       ├── index.d.ts
+│   │               │       ├── index.js
+│   │               │       ├── internal.d.ts
+│   │               │       ├── internal.js
+│   │               │       ├── module-runner.d.ts
+│   │               │       └── module-runner.js
+│   │               ├── LICENSE.md
+│   │               ├── misc
+│   │               │   ├── false.js
+│   │               │   └── true.js
+│   │               ├── node_modules
+│   │               │   └── .bin
+│   │               │       ├── rolldown
+│   │               │       └── vite
+│   │               ├── package.json
+│   │               ├── README.md
+│   │               └── types
+│   │                   ├── customEvent.d.ts
+│   │                   ├── hmrPayload.d.ts
+│   │                   ├── hot.d.ts
+│   │                   ├── importGlob.d.ts
+│   │                   ├── import-meta.d.ts
+│   │                   ├── importMeta.d.ts
+│   │                   ├── internal
+│   │                   │   ├── cssPreprocessorOptions.d.ts
+│   │                   │   ├── esbuildOptions.d.ts
+│   │                   │   ├── lightningcssOptions.d.ts
+│   │                   │   ├── rollupTypeCompat.d.ts
+│   │                   │   └── terserOptions.d.ts
+│   │                   └── metadata.d.ts
+│   ├── .pnpm-workspace-state-v1.json
+│   ├── three -> .pnpm/three@0.183.2/node_modules/three
+│   ├── .vite
+│   │   └── deps
+│   │       ├── chunk-nbk3hphP.js
+│   │       ├── events.js
+│   │       ├── events.js.map
+│   │       ├── GLTFLoader-Cv57mBIV.js
+│   │       ├── GLTFLoader-Cv57mBIV.js.map
+│   │       ├── gsap.js
+│   │       ├── gsap.js.map
+│   │       ├── howler.js
+│   │       ├── howler.js.map
+│   │       ├── lil-gui.js
+│   │       ├── lil-gui.js.map
+│   │       ├── _metadata.json
+│   │       ├── normalize-wheel.js
+│   │       ├── normalize-wheel.js.map
+│   │       ├── package.json
+│   │       ├── three.core-BKx-hhbA.js
+│   │       ├── three.core-BKx-hhbA.js.map
+│   │       ├── three_examples_jsm_Addons__js.js
+│   │       ├── three_examples_jsm_Addons__js.js.map
+│   │       ├── three_examples_jsm_loaders_DRACOLoader__js.js
+│   │       ├── three_examples_jsm_loaders_DRACOLoader__js.js.map
+│   │       ├── three_examples_jsm_loaders_GLTFLoader__js.js
+│   │       ├── three.module-u_GUlVrz.js
+│   │       ├── three.module-u_GUlVrz.js.map
+│   │       ├── three_tsl.js
+│   │       ├── three_tsl.js.map
+│   │       ├── three_webgpu.js
+│   │       └── three_webgpu.js.map
+│   └── vite -> .pnpm/vite@8.0.12/node_modules/vite
+├── package.json
+├── package-lock.json
+├── pnpm-lock.yaml
+├── public
+│   ├── audio
+│   │   └── music
+│   │       ├── LOOOOOOL.mp3
+│   │       └── Quirky.mp3
+│   ├── draco
+│   │   ├── draco_decoder.js
+│   │   ├── draco_decoder.wasm
+│   │   ├── draco_encoder.js
+│   │   ├── draco_wasm_wrapper.js
+│   │   ├── gltf
+│   │   │   ├── draco_decoder.js
+│   │   │   ├── draco_decoder.wasm
+│   │   │   ├── draco_encoder.js
+│   │   │   └── draco_wasm_wrapper.js
+│   │   └── README.md
+│   ├── fonts
+│   │   ├── AnimeAce20BB-Bold.woff
+│   │   ├── AnimeAce20BB-Bold.woff2
+│   │   ├── AnimeAce20BB-Italic.woff
+│   │   ├── AnimeAce20BB-Italic.woff2
+│   │   ├── AnimeAce20BB.woff
+│   │   ├── AnimeAce20BB.woff2
+│   │   ├── BadaBoomBB.woff
+│   │   └── BadaBoomBB.woff2
+│   ├── images
+│   │   └── textures
+│   │       ├── Project_1.webp
+│   │       ├── Project_2.webp
+│   │       ├── Project_3.webp
+│   │       └── Project_4.webp
+│   ├── media
+│   │   ├── apple-touch-icon.png
+│   │   ├── favicon-96x96.png
+│   │   ├── favicon.ico
+│   │   ├── favicon.svg
+│   │   ├── og-image.webp
+│   │   ├── site.webmanifest
+│   │   ├── web-app-manifest-192x192.png
+│   │   └── web-app-manifest-512x512.png
+│   └── models
+│       ├── Capybara_Cafe.glb
+│       └── Chad_Cafe.glb
+├── README.md
+├── src
+│   ├── Experience
+│   │   ├── Camera.js
+│   │   ├── CompareSlider.js
+│   │   ├── Controls.js
+│   │   ├── Experience.js
+│   │   ├── Mouse.js
+│   │   ├── Preloader.js
+│   │   ├── Raycaster.js
+│   │   ├── Renderer.js
+│   │   ├── Utils
+│   │   │   ├── assets.js
+│   │   │   ├── Device.js
+│   │   │   ├── Loaders.js
+│   │   │   ├── Resources.js
+│   │   │   ├── Sizes.js
+│   │   │   └── Time.js
+│   │   └── World
+│   │       ├── CapybaraCafe.js
+│   │       ├── ChadCafe.js
+│   │       ├── Music.js
+│   │       ├── NightMode.js
+│   │       └── World.js
+│   ├── main.js
+│   ├── style.css
+│   └── styles
+│       └── fonts.css
+└── structure.txt
+
+309 directories, 1789 files
