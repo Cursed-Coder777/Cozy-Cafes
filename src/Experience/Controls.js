@@ -1,3 +1,5 @@
+// Controls — handles horizontal scrolling (wheel + touch) and mouse parallax effects.
+// Moves the camera rig along Z to scroll through the street scene.
 import * as THREE from "three/webgpu";
 import { Experience } from "./Experience";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
@@ -20,6 +22,7 @@ export class Controls {
     this.targetOffset = new THREE.Vector3();
     this.targetRotation = new THREE.Euler(0, 0, 0);
 
+    // Scroll bounds in world space
     this.bounds = { max: 12.268600582852038, min: -17.731339744466 };
     this.range = this.bounds.max - this.bounds.min;
     this.progress = (this.cameraRig.position.z - this.bounds.min) / this.range;
@@ -28,18 +31,17 @@ export class Controls {
   }
 
   init() {
+    // Mouse wheel — scrolls the camera along Z
     this.canvas.addEventListener("wheel", (e) => {
       if (this.experience.raycaster.isModalOpen) return;
-
       const normalizedWheel = normalizeWheel(e);
       this.targetPosition.z -= normalizedWheel.pixelY * this.speed;
       this.targetPosition.z = THREE.MathUtils.clamp(
-        this.targetPosition.z,
-        this.bounds.min,
-        this.bounds.max,
+        this.targetPosition.z, this.bounds.min, this.bounds.max,
       );
     });
 
+    // Touch scroll — tracks initial touch and moves camera by horizontal delta
     this.canvas.addEventListener("touchstart", (e) => {
       if (this.experience.raycaster.isModalOpen) return;
       if (this.experience.isDraggingSlider) return;
@@ -49,14 +51,11 @@ export class Controls {
     this.canvas.addEventListener("touchmove", (e) => {
       if (this.experience.raycaster.isModalOpen) return;
       if (this.experience.isDraggingSlider) return;
-
       if (this.initialTouchX === null) return;
       const deltaX = this.initialTouchX - e.touches[0].clientX;
       this.targetPosition.z -= deltaX * this.speed * this.touchMultipler;
       this.targetPosition.z = THREE.MathUtils.clamp(
-        this.targetPosition.z,
-        this.bounds.min,
-        this.bounds.max,
+        this.targetPosition.z, this.bounds.min, this.bounds.max,
       );
       this.initialTouchX = e.touches[0].clientX;
     });
@@ -65,30 +64,25 @@ export class Controls {
   resize() {}
 
   update() {
+    // Calculate scroll progress (0-1) used by trails and other systems
     this.progress = (this.cameraRig.position.z - this.bounds.min) / this.range;
     this.cameraRig.position.lerp(this.targetPosition, this.lerpFactor);
 
-    if (this.experience.device.isMobileDevice) {
-      return;
-    }
+    // Skip mouse parallax on mobile
+    if (this.experience.device.isMobileDevice) return;
 
+    // Subtle camera position offset and rotation based on mouse position
     this.targetOffset.set(
       this.mouse.x * this.mouseOffsetStrength,
       this.mouse.y * this.mouseOffsetStrength,
       0,
     );
-
     this.camera.rotation.x = THREE.MathUtils.lerp(
-      this.camera.rotation.x,
-      this.mouse.y * this.mouseOffsetStrength * 0.1,
-      0.1,
+      this.camera.rotation.x, this.mouse.y * this.mouseOffsetStrength * 0.1, 0.1,
     );
     this.camera.rotation.y = THREE.MathUtils.lerp(
-      this.camera.rotation.y,
-      -this.mouse.x * this.mouseOffsetStrength * 0.1,
-      0.1,
+      this.camera.rotation.y, -this.mouse.x * this.mouseOffsetStrength * 0.1, 0.1,
     );
-
     this.camera.position.lerp(this.targetOffset, 0.15);
   }
 }

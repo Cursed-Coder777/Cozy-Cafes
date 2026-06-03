@@ -1,3 +1,5 @@
+// NightMode — manages the day/night toggle UI and animates all lighting,
+// colors, and theme variables across both scenes.
 import gsap from "gsap";
 import { Experience } from "../Experience";
 
@@ -13,20 +15,17 @@ export class NightMode {
     this.tracks = document.querySelectorAll(".night-toggle__track");
     this.thumbs = document.querySelectorAll(".night-toggle__thumb");
 
+    // Lighting config presets for day and night on each scene
     this.chadConfig = {
       day: {
-        ambientColor: "#fff2f2",
-        ambientIntensity: 2,
-        sunColor: "#ffffff",
-        sunIntensity: 2.2,
+        ambientColor: "#fff2f2", ambientIntensity: 2,
+        sunColor: "#ffffff", sunIntensity: 2.2,
         sunPosition: { x: 5, y: 18, z: -3 },
         sunTarget: { x: 0, y: 0, z: 0 },
       },
       night: {
-        ambientColor: "#6f7dd6",
-        ambientIntensity: 1,
-        sunColor: "#879df3",
-        sunIntensity: 1,
+        ambientColor: "#6f7dd6", ambientIntensity: 1,
+        sunColor: "#879df3", sunIntensity: 1,
         sunPosition: { x: 6, y: 18, z: -4 },
         sunTarget: { x: 0, y: 0, z: 0 },
       },
@@ -34,18 +33,14 @@ export class NightMode {
 
     this.capybaraConfig = {
       day: {
-        ambientColor: "#fff2f2",
-        ambientIntensity: 2,
-        sunColor: "#ffffff",
-        sunIntensity: 2.2,
+        ambientColor: "#fff2f2", ambientIntensity: 2,
+        sunColor: "#ffffff", sunIntensity: 2.2,
         sunPosition: { x: 5, y: 18, z: -3 },
         sunTarget: { x: 0, y: 0, z: 0 },
       },
       night: {
-        ambientColor: "#8ca5db",
-        ambientIntensity: 1,
-        sunColor: "#778ce2",
-        sunIntensity: 1,
+        ambientColor: "#8ca5db", ambientIntensity: 1,
+        sunColor: "#778ce2", sunIntensity: 1,
         sunPosition: { x: 6, y: 18, z: 3 },
         sunTarget: { x: 7, y: 0, z: -9 },
       },
@@ -84,15 +79,13 @@ export class NightMode {
     });
   }
 
+  // Animate sun light target, ambient/sun color, intensity, and position via GSAP
   updateLighting(cafe, config) {
     const target = this.isNight ? config.night : config.day;
 
     gsap.to(cafe.sunLight.target.position, {
-      x: target.sunTarget.x,
-      y: target.sunTarget.y,
-      z: target.sunTarget.z,
-      duration: 1.5,
-      ease: "power2.inOut",
+      x: target.sunTarget.x, y: target.sunTarget.y, z: target.sunTarget.z,
+      duration: 1.5, ease: "power2.inOut",
       onUpdate: () => {
         cafe.sunLight.target.updateMatrixWorld();
         cafe.sunLight.shadow.camera.updateProjectionMatrix();
@@ -104,35 +97,23 @@ export class NightMode {
       r: this.hexToRgb(target.ambientColor).r,
       g: this.hexToRgb(target.ambientColor).g,
       b: this.hexToRgb(target.ambientColor).b,
-      duration: 1.5,
-      ease: "power2.inOut",
+      duration: 1.5, ease: "power2.inOut",
     });
-    gsap.to(cafe.ambientLight, {
-      intensity: target.ambientIntensity,
-      duration: 1.5,
-      ease: "power2.inOut",
-    });
+    gsap.to(cafe.ambientLight, { intensity: target.ambientIntensity, duration: 1.5, ease: "power2.inOut" });
     gsap.to(cafe.sunLight.color, {
       r: this.hexToRgb(target.sunColor).r,
       g: this.hexToRgb(target.sunColor).g,
       b: this.hexToRgb(target.sunColor).b,
-      duration: 1.5,
-      ease: "power2.inOut",
+      duration: 1.5, ease: "power2.inOut",
     });
-    gsap.to(cafe.sunLight, {
-      intensity: target.sunIntensity,
-      duration: 1.5,
-      ease: "power2.inOut",
-    });
+    gsap.to(cafe.sunLight, { intensity: target.sunIntensity, duration: 1.5, ease: "power2.inOut" });
     gsap.to(cafe.sunLight.position, {
-      x: target.sunPosition.x,
-      y: target.sunPosition.y,
-      z: target.sunPosition.z,
-      duration: 1.5,
-      ease: "power2.inOut",
+      x: target.sunPosition.x, y: target.sunPosition.y, z: target.sunPosition.z,
+      duration: 1.5, ease: "power2.inOut",
     });
   }
 
+  // Convert hex color string to {r, g, b} with 0-1 range
   hexToRgb(hex) {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return {

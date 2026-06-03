@@ -1,22 +1,13 @@
+// ChadCafe — left scene (Chad's side). Sets up the 3D cafe model, lighting,
+// interactive raycaster objects, animated car with headlights, trails that
+// reveal on scroll progress, and a floating freeCodeCamp logo.
 import * as THREE from "three/webgpu";
 import GUI from "lil-gui";
 import { Experience } from "../Experience";
 import gsap from "gsap";
 import {
-  attribute,
-  cameraPosition,
-  color,
-  float,
-  Fn,
-  max,
-  mix,
-  modelWorldMatrix,
-  normalize,
-  positionLocal,
-  smoothstep,
-  sub,
-  uniform,
-  vec4,
+  attribute, cameraPosition, color, float, Fn, max, mix,
+  modelWorldMatrix, normalize, positionLocal, smoothstep, sub, uniform, vec4,
 } from "three/tsl";
 
 export class ChadCafe {
@@ -24,7 +15,6 @@ export class ChadCafe {
     this.experience = Experience.getInstance();
     this.chadcafe = this.experience.resources.items.chadcafe.scene;
     this.trails = [];
-
     this.init();
   }
 
@@ -32,13 +22,11 @@ export class ChadCafe {
     this.initCafe();
     this.initEnvironment();
     this.initAnimations();
-    // this.initDebug();
   }
 
   initCafe() {
     const intersectObjects = {};
     this.spotLights = [];
-
     this.carParts = [];
     this.carWheels = [];
     this.carHeadlights = [];
@@ -49,7 +37,9 @@ export class ChadCafe {
       speed: 0.05,
     };
 
+    // Traverse the loaded GLB scene to wire up lights, raycaster targets, textures, and car parts
     this.chadcafe.traverse((child) => {
+      // Collect raycaster target groups by name
       if (
         child.name.includes("Raycaster") &&
         (child.type === "Group" || child.type === "Object3D")
@@ -61,61 +51,36 @@ export class ChadCafe {
         this.freecodecamp = child;
       }
 
+      // "arealight" -> create a spot light at its world position
       if (child.name === "arealight") {
         const worldPos = child.getWorldPosition(new THREE.Vector3());
-
-        this.areaLight = new THREE.SpotLight(
-          "#fffdfb",
-          0,
-          10,
-          Math.PI / 6,
-          1,
-          0.5,
-        );
+        this.areaLight = new THREE.SpotLight("#fffdfb", 0, 10, Math.PI / 6, 1, 0.5);
         this.areaLight.position.set(worldPos.x, worldPos.y + 0.5, worldPos.z);
-        this.areaLight.target.position.set(
-          worldPos.x + 0.5,
-          worldPos.y - 1,
-          worldPos.z,
-        );
+        this.areaLight.target.position.set(worldPos.x + 0.5, worldPos.y - 1, worldPos.z);
         this.experience.sceneA.add(this.areaLight);
         this.experience.sceneA.add(this.areaLight.target);
-        // this.areaLightHelper = new THREE.SpotLightHelper(this.areaLight);
-        // this.experience.sceneA.add(this.areaLightHelper);
       }
 
+      // Other light markers -> create spot lights with cone volume meshes (TSL shader)
       if (
         child.name.includes("Light") &&
         !child.name.includes("headlight") &&
         (child.type === "Object3D" || child.type === "Group")
       ) {
         const worldPos = child.getWorldPosition(new THREE.Vector3());
-        const light = new THREE.SpotLight(
-          "#fffdfb",
-          0,
-          15,
-          Math.PI / 6,
-          0.5,
-          2,
-        );
+        const light = new THREE.SpotLight("#fffdfb", 0, 15, Math.PI / 6, 0.5, 2);
         light.position.set(worldPos.x, worldPos.y + 0.25, worldPos.z);
         light.target.position.set(worldPos.x + 1.5, worldPos.y - 5, worldPos.z);
         this.experience.sceneA.add(light);
         this.experience.sceneA.add(light.target);
         this.spotLights.push(light);
 
+        // Cone mesh for the light beam using a TSL shader for fade
         const coneHeight = 5;
         const coneRadius = coneHeight * Math.tan(Math.PI / 6);
         const topRadius = coneRadius * 0.05;
         const bottomRadius = coneRadius;
-        const coneGeo = new THREE.CylinderGeometry(
-          topRadius,
-          bottomRadius,
-          coneHeight,
-          32,
-          1,
-          true,
-        );
+        const coneGeo = new THREE.CylinderGeometry(topRadius, bottomRadius, coneHeight, 32, 1, true);
         coneGeo.translate(0, -coneHeight / 2, 0);
 
         const coneMat = new THREE.MeshBasicNodeMaterial({
@@ -146,21 +111,14 @@ export class ChadCafe {
         light.userData.lightOpacity = lightOpacity;
       }
 
+      // Car headlights — cone volumes that follow the car
       if (child.name === "headlight" || child.name === "headlight001") {
         const worldPos = child.getWorldPosition(new THREE.Vector3());
-
         const coneHeight = 2;
         const coneRadius = coneHeight * Math.tan(Math.PI / 6);
         const topRadius = coneRadius * 0.01;
         const bottomRadius = coneRadius;
-        const coneGeo = new THREE.CylinderGeometry(
-          topRadius,
-          bottomRadius,
-          coneHeight,
-          32,
-          1,
-          true,
-        );
+        const coneGeo = new THREE.CylinderGeometry(topRadius, bottomRadius, coneHeight, 32, 1, true);
         coneGeo.translate(0, -coneHeight / 2, 0);
 
         const coneMat = new THREE.MeshBasicNodeMaterial({
@@ -187,24 +145,20 @@ export class ChadCafe {
         coneMesh.renderOrder = 999;
         this.experience.sceneA.add(coneMesh);
 
-        this.carHeadlights.push({
-          coneMesh,
-          originalZ: worldPos.z,
-          lightOpacity,
-        });
-
+        this.carHeadlights.push({ coneMesh, originalZ: worldPos.z, lightOpacity });
         this.carParts.push(child);
       }
 
+      // Track car body and wheel meshes
       if (child.name === "Car") {
         this.carParts.push(child);
       }
-
       if (child.name === "Car_Back_Wheel" || child.name === "Car_Front_Wheel") {
         this.carParts.push(child);
         this.carWheels.push(child);
       }
 
+      // Configure shadows, collect trail meshes, apply project textures
       if (child.isMesh) {
         child.castShadow = true;
         child.receiveShadow = true;
@@ -226,8 +180,8 @@ export class ChadCafe {
       }
     });
 
+    // Load the first animation clip from the GLB (if any)
     const animations = this.experience.resources.items.chadcafe.animations;
-
     if (animations && animations.length > 0) {
       this.mixer = new THREE.AnimationMixer(this.chadcafe);
       this.animationAction = this.mixer.clipAction(animations[0]);
@@ -237,6 +191,7 @@ export class ChadCafe {
       this.animationAction.paused = true;
     }
 
+    // Store original Z positions for the car driving animation
     this.carOriginalPositions = this.carParts.map((part) => ({
       mesh: part,
       originalZ: part.position.z,
@@ -244,124 +199,48 @@ export class ChadCafe {
 
     this.experience.sceneA.add(this.chadcafe);
 
+    // Register raycaster interactive objects for scene A
     this.experience.raycaster.populateIntersectObjects("A", [
-      {
-        mesh: intersectObjects["Raycaster_music_trolls001"],
-        type: "music",
-        pairKey: "musictrolls",
-      },
-      {
-        mesh: intersectObjects["Raycaster_BEAST_MODE_ALPHA_CHAD"],
-        type: "animation",
-        pairKey: "chad",
-        scaleMultiplier: 1.02,
-      },
-      {
-        mesh: intersectObjects["Raycaster_BEAST_MODE_ALPHA_CHAD001"],
-        type: "animation",
-        pairKey: "chad",
-        scaleMultiplier: 1.02,
-      },
-      {
-        mesh: intersectObjects["Raycaster_Cozy_Project_1001"],
-        type: "modal",
-        elementId: "project-one-chad",
-        pairKey: "project-one",
-      },
-      {
-        mesh: intersectObjects["Raycaster_Cozy_Project_2001"],
-        type: "modal",
-        elementId: "project-two-chad",
-        pairKey: "project-two",
-      },
-      {
-        mesh: intersectObjects["Raycaster_Freecodecamp001"],
-        type: "url",
-        url: "",
-        pairKey: "Cursed Coder",
-      },
-      {
-        mesh: intersectObjects["Raycaster_Instagram_Contact"],
-        type: "url",
-        url: "",
-        pairKey: "instagram",
-      },
-      {
-        mesh: intersectObjects["Raycaster_Twitter_Contact"],
-        type: "url",
-        url: "",
-        pairKey: "twitter",
-      },
-      {
-        mesh: intersectObjects["Raycaster_YouTube_Contact"],
-        type: "url",
-        url: "",
-        pairKey: "youtube",
-      },
+      { mesh: intersectObjects["Raycaster_music_trolls001"], type: "music", pairKey: "musictrolls" },
+      { mesh: intersectObjects["Raycaster_BEAST_MODE_ALPHA_CHAD"], type: "animation", pairKey: "chad", scaleMultiplier: 1.02 },
+      { mesh: intersectObjects["Raycaster_BEAST_MODE_ALPHA_CHAD001"], type: "animation", pairKey: "chad", scaleMultiplier: 1.02 },
+      { mesh: intersectObjects["Raycaster_Cozy_Project_1001"], type: "modal", elementId: "project-one-chad", pairKey: "project-one" },
+      { mesh: intersectObjects["Raycaster_Cozy_Project_2001"], type: "modal", elementId: "project-two-chad", pairKey: "project-two" },
+      { mesh: intersectObjects["Raycaster_Freecodecamp001"], type: "url", url: "", pairKey: "Cursed Coder" },
+      { mesh: intersectObjects["Raycaster_Instagram_Contact"], type: "url", url: "https://www.instagram.com/", pairKey: "instagram" },
+      { mesh: intersectObjects["Raycaster_Twitter_Contact"], type: "url", url: "https://x.com/Cursed_Coder77", pairKey: "twitter" },
+      { mesh: intersectObjects["Raycaster_YouTube_Contact"], type: "url", url: "https://www.youtube.com/", pairKey: "youtube" },
     ]);
   }
 
+  // Night mode — animates spot light intensity, headlight opacity, and area light
   setNightMode(isNight) {
     const targetIntensity = isNight ? 40 : 0;
     const targetOpacity = isNight ? 0.15 : 0;
+
     this.spotLights.forEach((light) => {
-      gsap.to(light, {
-        intensity: targetIntensity,
-        duration: 1.5,
-        ease: "power2.inOut",
-      });
-      gsap.to(light.userData.lightOpacity, {
-        value: targetOpacity,
-        duration: 1.5,
-        ease: "power2.inOut",
-      });
+      gsap.to(light, { intensity: targetIntensity, duration: 1.5, ease: "power2.inOut" });
+      gsap.to(light.userData.lightOpacity, { value: targetOpacity, duration: 1.5, ease: "power2.inOut" });
     });
 
     const headlightOpacity = isNight ? 0.15 : 0;
     this.carHeadlights.forEach((hl) => {
-      gsap.to(hl.lightOpacity, {
-        value: headlightOpacity,
-        duration: 1.5,
-        ease: "power2.inOut",
-      });
+      gsap.to(hl.lightOpacity, { value: headlightOpacity, duration: 1.5, ease: "power2.inOut" });
     });
 
     if (this.areaLight) {
-      gsap.to(this.areaLight, {
-        intensity: isNight ? 2 : 0,
-        duration: 1.5,
-        ease: "power2.inOut",
-      });
+      gsap.to(this.areaLight, { intensity: isNight ? 2 : 0, duration: 1.5, ease: "power2.inOut" });
     }
   }
 
+  // Trail groups are revealed sequentially as the user scrolls (progress decreases)
   initAnimations() {
     this.trailGroups = [
-      {
-        trails: [],
-        threshold: 0.45,
-        hasShown: false,
-      },
-      {
-        trails: [],
-        threshold: 0.4,
-        hasShown: false,
-      },
-      {
-        trails: [],
-        threshold: 0.38,
-        hasShown: false,
-      },
-      {
-        trails: [],
-        threshold: 0.24,
-        hasShown: false,
-      },
-      {
-        trails: [],
-        threshold: 0.12,
-        hasShown: false,
-      },
+      { trails: [], threshold: 0.45, hasShown: false },
+      { trails: [], threshold: 0.4, hasShown: false },
+      { trails: [], threshold: 0.38, hasShown: false },
+      { trails: [], threshold: 0.24, hasShown: false },
+      { trails: [], threshold: 0.12, hasShown: false },
     ];
 
     this.trails.forEach((trail) => {
@@ -373,6 +252,7 @@ export class ChadCafe {
   }
 
   initEnvironment() {
+    // Ambient and directional lighting
     this.ambientLight = new THREE.AmbientLight("#fff2f2", 2);
     this.experience.sceneA.add(this.ambientLight);
 
@@ -394,122 +274,81 @@ export class ChadCafe {
 
   initDebug() {
     this.gui = new GUI({ title: "Lighting" });
-
     const sunFolder = this.gui.addFolder("☀️ Sun Light");
     sunFolder.addColor(this.sunLight, "color").name("Color");
     sunFolder.add(this.sunLight, "intensity", 0, 10, 0.01).name("Intensity");
-    sunFolder
-      .add(this.sunLight.position, "x", -50, 50, 0.1)
-      .name("Pos X")
-      .onChange(() => this.lightHelper.update());
-    sunFolder
-      .add(this.sunLight.position, "y", -50, 50, 0.1)
-      .name("Pos Y")
-      .onChange(() => this.lightHelper.update());
-    sunFolder
-      .add(this.sunLight.position, "z", -50, 50, 0.1)
-      .name("Pos Z")
-      .onChange(() => this.lightHelper.update());
-    sunFolder
-      .add(this.sunLight.shadow, "normalBias", 0, 1, 0.001)
-      .name("Shadow Bias");
-    sunFolder
-      .add(this.sunLight.target.position, "x", -50, 50, 0.1)
-      .name("Target X")
-      .onChange(() => {
-        this.sunLight.target.updateMatrixWorld();
-        this.lightHelper.update();
-      });
-    sunFolder
-      .add(this.sunLight.target.position, "y", -50, 50, 0.1)
-      .name("Target Y")
-      .onChange(() => {
-        this.sunLight.target.updateMatrixWorld();
-        this.lightHelper.update();
-      });
-    sunFolder
-      .add(this.sunLight.target.position, "z", -50, 50, 0.1)
-      .name("Target Z")
-      .onChange(() => {
-        this.sunLight.target.updateMatrixWorld();
-        this.lightHelper.update();
-      });
+    sunFolder.add(this.sunLight.position, "x", -50, 50, 0.1).name("Pos X").onChange(() => this.lightHelper.update());
+    sunFolder.add(this.sunLight.position, "y", -50, 50, 0.1).name("Pos Y").onChange(() => this.lightHelper.update());
+    sunFolder.add(this.sunLight.position, "z", -50, 50, 0.1).name("Pos Z").onChange(() => this.lightHelper.update());
+    sunFolder.add(this.sunLight.shadow, "normalBias", 0, 1, 0.001).name("Shadow Bias");
+    sunFolder.add(this.sunLight.target.position, "x", -50, 50, 0.1).name("Target X").onChange(() => { this.sunLight.target.updateMatrixWorld(); this.lightHelper.update(); });
+    sunFolder.add(this.sunLight.target.position, "y", -50, 50, 0.1).name("Target Y").onChange(() => { this.sunLight.target.updateMatrixWorld(); this.lightHelper.update(); });
+    sunFolder.add(this.sunLight.target.position, "z", -50, 50, 0.1).name("Target Z").onChange(() => { this.sunLight.target.updateMatrixWorld(); this.lightHelper.update(); });
 
     const ambientFolder = this.gui.addFolder("🌫️ Ambient Light");
     ambientFolder.addColor(this.ambientLight, "color").name("Color");
-    ambientFolder
-      .add(this.ambientLight, "intensity", 0, 10, 0.01)
-      .name("Intensity");
+    ambientFolder.add(this.ambientLight, "intensity", 0, 10, 0.01).name("Intensity");
   }
 
+  // Play the GLB animation forward
   playAnimation() {
     if (!this.animationAction) return;
     this.animationAction.paused = false;
     this.animationAction.timeScale = 1;
     this.animationAction.clampWhenFinished = true;
     this.animationAction.loop = THREE.LoopOnce;
-
     if (this.animationAction.time >= this.animationAction.getClip().duration) {
       this.animationAction.time = this.animationAction.getClip().duration;
     }
-
     this.animationAction.play();
   }
 
+  // Play the GLB animation in reverse (rewind)
   stopAnimation() {
     if (!this.animationAction) return;
     this.animationAction.paused = false;
     this.animationAction.timeScale = -1;
     this.animationAction.clampWhenFinished = true;
     this.animationAction.loop = THREE.LoopOnce;
-
     if (this.animationAction.time <= 0) {
       this.animationAction.time = 0;
     }
-
     this.animationAction.play();
   }
 
-  resize() { }
+  resize() {}
 
   update() {
+    // Animate the floating freeCodeCamp logo
     if (this.freecodecamp) {
       this.freecodecamp.rotation.y += 0.02;
-      this.freecodecamp.position.y =
-        1.1 + Math.sin(this.experience.time.elapsed * 2) * 0.1;
+      this.freecodecamp.position.y = 1.1 + Math.sin(this.experience.time.elapsed * 2) * 0.1;
     }
 
+    // Update animation mixer
     if (this.mixer) {
       this.mixer.update(this.experience.time.delta * 4);
     }
 
+    // Show/hide trail groups based on scroll progress
     for (let i = 0; i < this.trailGroups.length; i++) {
       const group = this.trailGroups[i];
       const shouldShow = this.experience.controls.progress <= group.threshold;
 
       if (shouldShow && !group.hasShown) {
         group.trails.forEach((trail) => {
-          gsap.to(trail.scale, {
-            x: 1,
-            y: 1,
-            z: 1,
-            duration: 0.4,
-          });
+          gsap.to(trail.scale, { x: 1, y: 1, z: 1, duration: 0.4 });
         });
         group.hasShown = true;
       } else if (!shouldShow && group.hasShown) {
         group.trails.forEach((trail) => {
-          gsap.to(trail.scale, {
-            x: 0,
-            y: 0,
-            z: 0,
-            duration: 0.2,
-          });
+          gsap.to(trail.scale, { x: 0, y: 0, z: 0, duration: 0.2 });
         });
         group.hasShown = false;
       }
     }
 
+    // Animate the car driving through the scene
     if (this.carParts.length > 0) {
       this.carDistanceTraveled += this.carConfig.speed;
 
@@ -518,23 +357,20 @@ export class ChadCafe {
       });
 
       this.carHeadlights.forEach((hl) => {
-        const newZ = hl.originalZ - this.carDistanceTraveled;
-        hl.coneMesh.position.z = newZ;
+        hl.coneMesh.position.z = hl.originalZ - this.carDistanceTraveled;
       });
 
       this.carWheels.forEach((wheel) => {
         wheel.rotation.x -= 0.2;
       });
 
-      const refZ =
-        this.carOriginalPositions[0].originalZ - this.carDistanceTraveled;
+      // Reset car position when it reaches the end
+      const refZ = this.carOriginalPositions[0].originalZ - this.carDistanceTraveled;
       if (refZ <= this.carConfig.endZ) {
         this.carDistanceTraveled = 0;
-
         this.carOriginalPositions.forEach(({ mesh, originalZ }) => {
           mesh.position.z = originalZ;
         });
-
         this.carHeadlights.forEach((hl) => {
           hl.coneMesh.position.z = hl.originalZ;
         });

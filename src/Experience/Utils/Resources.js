@@ -1,5 +1,6 @@
+// Resources — manages async loading of all project assets (GLB models, textures).
+// Emits "progress" (0-1) as assets load and "ready" when all are loaded.
 import * as THREE from "three/webgpu";
-
 import { EventEmitter } from "events";
 import { Loaders } from "./Loaders";
 import assets from "./assets";

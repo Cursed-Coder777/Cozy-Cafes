@@ -1,5 +1,6 @@
+// Sizes — tracks window dimensions, aspect ratio, and pixel ratio.
+// Emits "resize" when the window is resized so other systems can react.
 import * as THREE from "three/webgpu";
-
 import { EventEmitter } from "events";
 
 export class Sizes extends EventEmitter {

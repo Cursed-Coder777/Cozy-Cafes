@@ -1,3 +1,4 @@
+// Asset manifest — lists all files to load with their names, types, and paths.
 export default [
   {
     name: "chadcafe",

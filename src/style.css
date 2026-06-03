@@ -1,5 +1,6 @@
 @import "./styles/fonts.css";
 
+/* Reset — remove default margins/padding, set uniform box-sizing and font */
 * {
   margin: 0;
   padding: 0;
@@ -7,11 +8,13 @@
   font-family: "Anime Ace 2.0 BB";
 }
 
+/* Prevent page scroll — the 3D scene fills the viewport */
 html,
 body {
   overflow: hidden;
 }
 
+/* Full-screen wrapper for the Three.js canvas */
 #experience-wrapper {
   position: fixed;
   width: 100vw;
@@ -25,7 +28,8 @@ body {
 
 /* ================================
    CORNER INFO (text + clock)
-================================ */
+   Positioned top-left in each panel
+   ================================ */
 .corner-info {
   position: absolute;
   top: 24px;
@@ -56,10 +60,10 @@ body {
 }
 
 /* ================================
-   THEME VARIABLES - CHAD
-================================ */
+   THEME VARIABLES — CHAD (left panel)
+   Uses clip-path so only the left half of the UI is visible
+   ================================ */
 #ui-chad {
-  /* Day */
   clip-path: inset(0 calc(100% - var(--slider-x)) 0 0);
 
   --color-modal-bg: #000000;
@@ -71,7 +75,6 @@ body {
 }
 
 body.night-theme #ui-chad {
-  /* Night */
   --color-modal-bg: #0a0f2e;
   --color-modal-text: #a0b4d6;
   --color-preloader-bg: #0a0f2e;
@@ -81,8 +84,9 @@ body.night-theme #ui-chad {
 }
 
 /* ================================
-   THEME VARIABLES - CAPYBARA
-================================ */
+   THEME VARIABLES — CAPYBARA (right panel)
+   Clipped from the left so only the right half is visible
+   ================================ */
 #ui-capybara {
   clip-path: inset(0 0 0 var(--slider-x));
 
@@ -95,7 +99,6 @@ body.night-theme #ui-chad {
 }
 
 body.night-theme #ui-capybara {
-  /* Night */
   --color-modal-bg: #0d1b2a;
   --color-modal-text: #a0b4d6;
   --color-preloader-bg: #0d1b2a;
@@ -105,8 +108,8 @@ body.night-theme #ui-capybara {
 }
 
 /* ================================
-   SLIDER VARIABLES
-================================ */
+   SLIDER VARIABLES (global)
+   ================================ */
 :root {
   --color-slider-line: #ffffff;
   --color-slider-handle: #ffffff;
@@ -117,7 +120,7 @@ body.night-theme {
   --color-slider-handle: #1a2a6c;
 }
 
-/* UI */
+/* UI panels — fixed overlay that clips its children via the slider position */
 .ui-panel {
   position: fixed;
   inset: 0;
@@ -125,12 +128,13 @@ body.night-theme {
   z-index: 1000000;
 }
 
+/* Buttons and modals inside the panel need their own pointer-events to be interactive */
 .ui-panel button,
 .ui-panel .modal {
   pointer-events: all;
 }
 
-/* Modals */
+/* Modals — centered popups for project info */
 .modal {
   position: absolute;
   top: 50%;
@@ -157,7 +161,6 @@ body.night-theme {
   flex-direction: row;
   justify-content: flex-start;
   padding-top: 12px;
-  /* font-family: "BadaBoom BB"; */
 }
 
 .modal__paragraph {
@@ -181,6 +184,7 @@ body.night-theme {
   padding: 60px 40px;
 }
 
+/* SVG border around the modal with a hand-drawn look */
 .modal__border {
   position: absolute;
   inset: -4px;
@@ -218,7 +222,7 @@ body.night-theme {
   cursor: pointer;
 }
 
-/* Slider */
+/* Compare slider — the draggable vertical line that splits the two views */
 #compare-slider {
   position: fixed;
   top: 0;
@@ -242,7 +246,6 @@ body.night-theme {
   width: 3px;
   height: 100%;
   background: rgb(0, 0, 0);
-  /* background: transparent; */
   pointer-events: none;
   transition: background 0.8s ease;
 }
@@ -262,10 +265,9 @@ body.night-theme {
   pointer-events: none;
   user-select: none;
   display: none;
-  /* transition: background 0.8s ease; */
 }
 
-/* Preloader */
+/* Preloader — full-screen loading overlay with a progress bar */
 .preloader {
   position: absolute;
   inset: 0;
@@ -303,7 +305,7 @@ body.night-theme {
     background 0.8s ease;
 }
 
-/* Theme Toggle */
+/* Night mode toggle switch */
 .night-toggle {
   position: absolute;
   top: 24px;

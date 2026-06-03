@@ -1,3 +1,5 @@
+// World — waits for resources to load, then instantiates both cafe scenes,
+// night mode, music system, and registers the music speaker raycaster objects.
 import * as THREE from "three/webgpu";
 import { Experience } from "../Experience";
 import { ChadCafe } from "./ChadCafe";
@@ -9,12 +11,14 @@ export class World {
   constructor() {
     this.experience = Experience.getInstance();
 
+    // Everything depends on loaded models/textures, so we wait for "ready"
     this.experience.resources.on("ready", () => {
       this.chadcafe = new ChadCafe();
       this.capybaracafe = new CapybaraCafe();
       this.nightMode = new NightMode();
       this.music = new Music();
 
+      // Register music troll raycaster objects from both scenes
       const musicA = this.experience.raycaster.intersectObjectsA.filter(
         (o) => o.pairKey === "musictrolls",
       );

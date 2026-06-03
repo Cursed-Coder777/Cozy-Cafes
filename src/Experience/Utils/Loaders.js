@@ -1,6 +1,6 @@
+// Loaders — initializes Three.js loaders for GLTF (with Draco decoding) and ImageBitmap.
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-
 import * as THREE from "three/webgpu";
 
 export class Loaders {

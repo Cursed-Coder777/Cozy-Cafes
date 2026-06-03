@@ -1,3 +1,6 @@
+// Time — provides the main requestAnimationFrame loop.
+// Emits "update" every frame with elapsed time and delta time.
+// Also updates the live clock display in the corner-info elements.
 import { EventEmitter } from "events";
 
 export class Time extends EventEmitter {
@@ -11,6 +14,7 @@ export class Time extends EventEmitter {
     this.update();
   }
 
+  // Update all clock elements with the current time (12-hour format with AM/PM)
   updateClocks() {
     const now = new Date();
     let hours = now.getHours();
@@ -30,6 +34,7 @@ export class Time extends EventEmitter {
     this.previousTime = currentTime;
     this.elapsed = currentTime;
 
+    // Refresh clock display every second
     if (currentTime - this._lastClockUpdate >= 1) {
       this._lastClockUpdate = currentTime;
       this.updateClocks();

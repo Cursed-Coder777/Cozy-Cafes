@@ -1,3 +1,6 @@
+// Renderer — WebGPU renderer that renders both scenes into separate render targets,
+// then composites them onto the canvas using a custom TSL shader.
+// The compositor applies: split-screen slider, wave distortion, halftone dot vignette.
 import * as THREE from "three/webgpu";
 import {
   texture,
@@ -31,10 +34,7 @@ export class Renderer {
     this.renderer.toneMappingExposure = 1.5;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.setSize(
-      this.experience.sizes.width,
-      this.experience.sizes.height,
-    );
+    this.renderer.setSize(this.experience.sizes.width, this.experience.sizes.height);
     this.renderer.setPixelRatio(this.experience.sizes.pixelRatio);
 
     this.initRenderTargets();
@@ -43,145 +43,108 @@ export class Renderer {
 
   initRenderTargets() {
     const { width, height, pixelRatio } = this.experience.sizes;
-
-    const params = {
-      samples: 4,
-    };
-
-    this.renderTargetA = new THREE.RenderTarget(
-      width * pixelRatio,
-      height * pixelRatio,
-      params,
-    );
-
-    this.renderTargetB = new THREE.RenderTarget(
-      width * pixelRatio,
-      height * pixelRatio,
-      params,
-    );
+    const params = { samples: 4 };
+    this.renderTargetA = new THREE.RenderTarget(width * pixelRatio, height * pixelRatio, params);
+    this.renderTargetB = new THREE.RenderTarget(width * pixelRatio, height * pixelRatio, params);
   }
 
   initCompositor() {
     this.orthoCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const geometry = new THREE.PlaneGeometry(2, 2);
 
-    this.sliderX = uniform(0.5);
-    this.time = uniform(0.0);
-    this.amplitude = uniform(0.0);
+    // Uniforms exposed to the compositor shader
+    this.sliderX = uniform(0.5);       // Slider position (0-1)
+    this.time = uniform(0.0);          // Elapsed time for wave animation
+    this.amplitude = uniform(0.0);     // Wave distortion strength
     this.waveFrequency = uniform(18.0);
-    this.bend = uniform(0.0);
+    this.bend = uniform(0.0);          // Bend distortion near slider on drag
 
     const uvNode = uv();
 
+    // --- Wave distortion ---
+    // Calculate distance from the slider line, with influence falloff
     const distFromSlider = uvNode.x.sub(this.sliderX).abs();
     const influence = smoothstep(float(0.15), float(0.0), distFromSlider);
     const phaseShift = sin(this.time.mul(float(0.3))).mul(float(3.0));
 
+    // Multi-frequency wave pattern for X offset
     const waveX = sin(
-      uvNode.y
-        .mul(float(6.0))
-        .sub(this.time.mul(float(3.0)))
-        .add(phaseShift),
-    )
-      .mul(float(0.35))
-      .add(
-        sin(
-          uvNode.y
-            .mul(float(4.0))
-            .sub(this.time.mul(float(2.0)))
-            .add(uvNode.x.mul(float(3.0)))
-            .add(phaseShift.mul(float(0.7))),
-        ).mul(float(0.25)),
-      )
-      .add(
-        sin(uvNode.y.mul(float(10.0)).sub(this.time.mul(float(4.0)))).mul(
-          float(0.15),
-        ),
-      );
+      uvNode.y.mul(float(6.0)).sub(this.time.mul(float(3.0))).add(phaseShift),
+    ).mul(float(0.35)).add(
+      sin(
+        uvNode.y.mul(float(4.0)).sub(this.time.mul(float(2.0)))
+          .add(uvNode.x.mul(float(3.0))).add(phaseShift.mul(float(0.7))),
+      ).mul(float(0.25)),
+    ).add(
+      sin(uvNode.y.mul(float(10.0)).sub(this.time.mul(float(4.0)))).mul(float(0.15)),
+    );
+
+    // Y wave offset
     const waveY = sin(uvNode.x.mul(float(10.0)).add(this.time.mul(float(2.0))))
-      .mul(float(0.35))
-      .add(
+      .mul(float(0.35)).add(
         sin(
-          uvNode.x
-            .mul(float(6.1))
-            .sub(this.time.mul(float(2.3)))
+          uvNode.x.mul(float(6.1)).sub(this.time.mul(float(2.3)))
             .add(uvNode.y.mul(float(4.0))),
         ).mul(float(0.25)),
-      )
-      .add(
-        sin(uvNode.x.mul(float(16.3)).add(this.time.mul(float(2.9)))).mul(
-          float(0.15),
-        ),
+      ).add(
+        sin(uvNode.x.mul(float(16.3)).add(this.time.mul(float(2.9)))).mul(float(0.15)),
       );
 
+    // Bend curve — arches the distortion toward the slider drag direction
     const bendCurve = uvNode.y.mul(float(1.0).sub(uvNode.y)).mul(float(4.0));
-    const xOffset = waveX
-      .mul(influence)
-      .mul(this.amplitude)
+    const xOffset = waveX.mul(influence).mul(this.amplitude)
       .add(this.bend.mul(bendCurve));
     const displacedUV = vec2(
       uvNode.x.add(xOffset),
       uvNode.y.oneMinus().add(waveY.mul(influence).mul(this.amplitude)),
     );
 
+    // Sample both render targets at the displaced UV
     const sampledA = texture(this.renderTargetA.texture, displacedUV);
     const sampledB = texture(this.renderTargetB.texture, displacedUV);
 
+    // Select which scene to show based on slider position relative to displaced X
     const sceneOutput = select(
       lessThan(uvNode.x.sub(xOffset), this.sliderX),
       sampledA,
       sampledB,
     );
 
-    this.aspect = uniform(
-      this.experience.sizes.width / this.experience.sizes.height,
-    );
+    // --- White slider line ---
+    this.aspect = uniform(this.experience.sizes.width / this.experience.sizes.height);
     const lineWidth = float(0.002).div(this.aspect.min(1.0));
     const lineDist = uvNode.x.sub(this.sliderX.add(xOffset)).abs();
     const line = smoothstep(lineWidth, float(0.0), lineDist);
     this.compositeMaterial = new THREE.NodeMaterial();
-    this.compositeMaterial.fragmentNode = mix(
-      sceneOutput,
-      vec4(1, 1, 1, 1),
-      line,
-    );
+    this.compositeMaterial.fragmentNode = mix(sceneOutput, vec4(1, 1, 1, 1), line);
 
+    // --- Halftone vignette (dots near edges) ---
     const aspectCorrected = vec2(
       uvNode.x.sub(0.5).mul(this.aspect.max(1.0)),
       uvNode.y.sub(0.5).mul(float(1.0).div(this.aspect.min(1.0))),
     );
     const noiseScale = float(3.0);
-    const n1 = sin(
-      uvNode.x.mul(noiseScale).mul(7.3).add(uvNode.y.mul(5.7)),
-    ).mul(0.5);
-    const n2 = sin(
-      uvNode.y.mul(noiseScale).mul(8.1).sub(uvNode.x.mul(6.4)),
-    ).mul(0.3);
+    const n1 = sin(uvNode.x.mul(noiseScale).mul(7.3).add(uvNode.y.mul(5.7))).mul(0.5);
+    const n2 = sin(uvNode.y.mul(noiseScale).mul(8.1).sub(uvNode.x.mul(6.4))).mul(0.3);
     const n3 = sin(uvNode.x.add(uvNode.y).mul(noiseScale).mul(4.9)).mul(0.2);
     const noise = n1.add(n2).add(n3).mul(float(0.12));
 
     const dist = aspectCorrected.length().add(noise);
     const maxDist = vec2(this.aspect, float(1.0)).length().mul(0.5);
     const screenScale = mix(
-      float(0.7),
-      float(1.0),
+      float(0.7), float(1.0),
       this.aspect.clamp(0.5, 2.0).sub(0.5).div(1.5),
     );
     const normDist = dist.div(maxDist).mul(screenScale);
     const startThresh = mix(
-      float(0.8),
-      float(0.7),
+      float(0.8), float(0.7),
       this.aspect.clamp(0.5, 2.0).sub(0.5).div(1.5),
     );
-
-    const vignetteRaw = smoothstep(
-      startThresh,
-      startThresh.add(float(0.2)),
-      normDist,
-    );
+    const vignetteRaw = smoothstep(startThresh, startThresh.add(float(0.2)), normDist);
     const vignetteStrength = this.aspect.clamp(0.5, 1.5).sub(0.3).div(1.2);
     const vignette = vignetteRaw.mul(vignetteStrength);
 
+    // Halftone dot pattern
     const halftoneScale = float(50);
     const halfUV = vec2(
       uvNode.x.mul(this.aspect).mul(halftoneScale),
@@ -189,9 +152,7 @@ export class Renderer {
     );
     const cellCenter = vec2(0.5, 0.5);
     const cellUV = halfUV.fract();
-
     const dotDist = cellUV.sub(cellCenter).length();
-
     const threshold = vignetteRaw.mul(float(0.4));
     const dot = smoothstep(threshold, threshold.sub(float(0.02)), dotDist);
 
@@ -199,11 +160,7 @@ export class Renderer {
     const halftoneAlpha = dot.mul(vignette).mul(float(0.3));
 
     const withLine = mix(sceneOutput, vec4(0, 0, 0, 1), line);
-    this.compositeMaterial.fragmentNode = mix(
-      withLine,
-      halftoneColor,
-      halftoneAlpha,
-    );
+    this.compositeMaterial.fragmentNode = mix(withLine, halftoneColor, halftoneAlpha);
 
     this.compositeQuad = new THREE.Mesh(geometry, this.compositeMaterial);
     this.compositeScene = new THREE.Scene();
@@ -213,10 +170,8 @@ export class Renderer {
   resize() {
     const { width, height, pixelRatio } = this.experience.sizes;
     this.aspect.value = width / height;
-
     this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(pixelRatio);
-
     this.renderTargetA.setSize(width * pixelRatio, height * pixelRatio);
     this.renderTargetB.setSize(width * pixelRatio, height * pixelRatio);
   }
@@ -225,12 +180,11 @@ export class Renderer {
     const camera = this.experience.camera.instance;
     this.time.value = this.experience.time.elapsed;
 
+    // Animate wave amplitude and bend when the slider is dragged
     if (this.experience.isDraggingSlider) {
       const slider = this.experience.compareSlider;
       const vel = slider ? slider.signedVelocity : 0;
-
       const targetBend = vel * 2.5;
-
       this.bend.value += (targetBend - this.bend.value) * 0.2;
 
       const speed = Math.abs(vel);
@@ -245,6 +199,8 @@ export class Renderer {
       this.amplitude.value *= 0.92;
       this.bend.value *= 0.88;
     }
+
+    // Render both scenes to their respective targets, then composite to screen
     this.renderer.setRenderTarget(this.renderTargetA);
     this.renderer.render(this.experience.sceneA, camera);
 

@@ -1,8 +1,8 @@
+// Preloader — manages the loading screen overlay and progress bars.
+// Listens to resource loading progress and hides when ready.
 import * as THREE from "three/webgpu";
-
 import { EventEmitter } from "events";
 import { Experience } from "./Experience";
-
 import gsap from "gsap";
 
 export class Preloader extends EventEmitter {
@@ -15,6 +15,7 @@ export class Preloader extends EventEmitter {
     this.progressBars = document.querySelectorAll(".preloader__progress-bar");
     this.slider = document.getElementById("compare-slider__line");
 
+    // Wire up resource events
     this.resources.on("progress", (value) => {
       this.onLoad(value);
     });
@@ -24,12 +25,14 @@ export class Preloader extends EventEmitter {
     });
   }
 
+  // Update progress bar widths (0-100%)
   onLoad(value) {
     this.progressBars.forEach((bar) => {
       bar.style.width = `${Math.round(value * 100)}%`;
     });
   }
 
+  // Fade out preloader and slider line after a 1s delay
   playOutro() {
     gsap.to([...this.preloaders], {
       opacity: 0,

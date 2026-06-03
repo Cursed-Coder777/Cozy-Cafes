@@ -1,3 +1,6 @@
+// Raycaster — handles all click/hover interaction with raycaster objects in both scenes.
+// Supports: url (opens link), modal (opens popup), animation (plays Cafe anim), scale (scales object), music (toggles audio).
+// Objects are registered with a pairKey to link corresponding elements across the two scenes.
 import * as THREE from "three/webgpu";
 import { Experience } from "./Experience";
 import gsap from "gsap";
@@ -12,8 +15,8 @@ export class Raycaster {
     this.raycaster = new THREE.Raycaster();
     this.hoveredObject = null;
 
-    this.intersectObjectsA = [];
-    this.intersectObjectsB = [];
+    this.intersectObjectsA = []; // Chad scene interactables
+    this.intersectObjectsB = []; // Capybara scene interactables
     this.meshesA = [];
     this.meshesB = [];
 
@@ -23,9 +26,9 @@ export class Raycaster {
     this.init();
   }
 
+  // Register interactive objects for a given scene (A or B)
   populateIntersectObjects(scene, objects) {
-    const targetList =
-      scene === "A" ? this.intersectObjectsA : this.intersectObjectsB;
+    const targetList = scene === "A" ? this.intersectObjectsA : this.intersectObjectsB;
 
     objects.forEach((object) => {
       const newObject = {
@@ -49,21 +52,20 @@ export class Raycaster {
     return document.getElementById(object.elementId);
   }
 
+  // Find the paired object in the opposite scene sharing the same pairKey
   getPairedObject(object) {
     if (!object.pairKey) return null;
-    const otherList =
-      object.scene === "A" ? this.intersectObjectsB : this.intersectObjectsA;
+    const otherList = object.scene === "A" ? this.intersectObjectsB : this.intersectObjectsA;
     return otherList.find((o) => o.pairKey === object.pairKey) || null;
   }
 
+  // Wire up close buttons for all modal-type objects
   initAllModalCloseButtons() {
     const all = [...this.intersectObjectsA, ...this.intersectObjectsB];
     all.forEach((object) => {
       const element = this.getElement(object);
       const closeButton = element?.querySelector(".modal__close-button");
-
-      if (!element) return;
-      if (!closeButton) return;
+      if (!element || !closeButton) return;
       if (closeButton._bound) return;
       closeButton._bound = true;
 
@@ -107,7 +109,7 @@ export class Raycaster {
 
   canScaleObject(object) {
     if (object.type === "music" && this.experience.world.music?.isPlaying) {
-      return false;
+      return false; // Don't scale music troll while it's bouncing
     }
     return true;
   }
@@ -133,6 +135,7 @@ export class Raycaster {
     });
   }
 
+  // Scale up the object, its opposite-scene pair, and any siblings with the same pairKey
   scaleUpGroup(object) {
     if (!this.canScaleObject(object)) return;
     this.scaleUp(object);
@@ -151,20 +154,20 @@ export class Raycaster {
     siblings.forEach((s) => this.scaleDown(s));
   }
 
+  // Raycast against both scene's meshes, return the first hit
   getIntersectResult() {
     const intersectsA = this.raycaster.intersectObjects(this.meshesA);
     const intersectsB = this.raycaster.intersectObjects(this.meshesB);
 
     const hitA = intersectsA.length
-      ? this.getParentObject(intersectsA[0].object, this.intersectObjectsA)
-      : null;
+      ? this.getParentObject(intersectsA[0].object, this.intersectObjectsA) : null;
     const hitB = intersectsB.length
-      ? this.getParentObject(intersectsB[0].object, this.intersectObjectsB)
-      : null;
+      ? this.getParentObject(intersectsB[0].object, this.intersectObjectsB) : null;
 
     return hitA || hitB;
   }
 
+  // Walk up the parent chain to find the registered interactive object
   getParentObject(intersectedObject, list) {
     let object = intersectedObject;
     while (object) {
@@ -174,10 +177,10 @@ export class Raycaster {
     }
   }
 
+  // Find other objects in the same scene sharing the same pairKey
   getSiblingObjects(object) {
     if (!object.pairKey || object.pairKey === "none") return [];
-    const sameList =
-      object.scene === "A" ? this.intersectObjectsA : this.intersectObjectsB;
+    const sameList = object.scene === "A" ? this.intersectObjectsA : this.intersectObjectsB;
     return sameList.filter((o) => o.pairKey === object.pairKey && o !== object);
   }
 
@@ -203,7 +206,7 @@ export class Raycaster {
           window.open(parentObject.url, "_blank", "noopener,noreferrer");
           break;
         case "scale":
-          break;
+          break; // Scale type is visual-only on click
         case "modal":
           this.openModal(parentObject);
           if (paired) this.openModal(paired);
@@ -214,22 +217,18 @@ export class Raycaster {
       }
     };
 
+    // Close modals on Escape key
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && this.isModalOpen) {
         this.closeAllActiveModals();
       }
     });
 
-    // window.addEventListener("click", (e) => {
-    //   if (!this.isModalOpen) return;
-    //   if (this.isClickInsideModal(e)) return;
-    //   this.closeAllActiveModals();
-    // });
-
     this.canvas.addEventListener("click", handleClickAndTouch);
     this.canvas.addEventListener("touchend", handleClickAndTouch);
   }
 
+  // Hover update — runs every frame to detect hover and apply scale animations
   update() {
     if (this.isModalOpen) {
       if (this.hoveredObject) {
@@ -247,7 +246,6 @@ export class Raycaster {
       if (parentObject !== this.hoveredObject) {
         if (this.hoveredObject) {
           this.scaleDownGroup(this.hoveredObject);
-
           if (this.hoveredObject.type === "animation") {
             this.experience.world.chadcafe?.stopAnimation();
           }
@@ -255,7 +253,6 @@ export class Raycaster {
 
         document.body.style.cursor = "pointer";
         this.hoveredObject = parentObject;
-
         this.scaleUpGroup(parentObject);
 
         if (parentObject.type === "animation") {
@@ -266,11 +263,9 @@ export class Raycaster {
       if (this.hoveredObject) {
         document.body.style.cursor = "default";
         this.scaleDownGroup(this.hoveredObject);
-
         if (this.hoveredObject.type === "animation") {
           this.experience.world.chadcafe?.stopAnimation();
         }
-
         this.hoveredObject = null;
       }
     }

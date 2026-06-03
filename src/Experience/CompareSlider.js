@@ -1,5 +1,7 @@
+// CompareSlider — draggable UI element that splits the view between Chad and Capybara scenes.
+// Updates the compositor's sliderX uniform and the CSS variable for clipping the UI panels.
+// Also drives wave amplitude animation on drag.
 import { Experience } from "./Experience";
-
 import gsap from "gsap";
 
 export class CompareSlider {
@@ -7,16 +9,15 @@ export class CompareSlider {
     this.experience = Experience.getInstance();
     this.element = document.getElementById("compare-slider");
     this.isDragging = false;
-
     this.lastClientX = 0;
     this.signedVelocity = 0;
 
     document.documentElement.style.setProperty("--slider-x", "50%");
-
     this.init();
   }
 
   init() {
+    // Mouse drag start
     this.element.addEventListener("mousedown", (e) => {
       this.isDragging = true;
       this.lastClientX = e.clientX / this.experience.sizes.width;
@@ -24,18 +25,16 @@ export class CompareSlider {
       this.animateAmplitude(0.02);
     });
 
-    this.element.addEventListener(
-      "touchstart",
-      (e) => {
-        e.stopPropagation();
-        this.isDragging = true;
-        this.lastClientX = e.touches[0].clientX / this.experience.sizes.width;
-        this.experience.isDraggingSlider = true;
-        this.animateAmplitude(0.02);
-      },
-      { passive: true },
-    );
+    // Touch drag start
+    this.element.addEventListener("touchstart", (e) => {
+      e.stopPropagation();
+      this.isDragging = true;
+      this.lastClientX = e.touches[0].clientX / this.experience.sizes.width;
+      this.experience.isDraggingSlider = true;
+      this.animateAmplitude(0.02);
+    }, { passive: true });
 
+    // Drag end
     window.addEventListener("mouseup", () => {
       if (!this.isDragging) return;
       this.isDragging = false;
@@ -55,21 +54,19 @@ export class CompareSlider {
       this.animateAmplitude(0);
     });
 
+    // Drag move
     window.addEventListener("mousemove", (e) => {
       if (!this.isDragging) return;
       this.updateSlider(e.clientX);
     });
 
-    window.addEventListener(
-      "touchmove",
-      (e) => {
-        if (!this.isDragging) return;
-        e.stopPropagation();
-        this.updateSlider(e.touches[0].clientX);
-      },
-      { passive: true },
-    );
+    window.addEventListener("touchmove", (e) => {
+      if (!this.isDragging) return;
+      e.stopPropagation();
+      this.updateSlider(e.touches[0].clientX);
+    }, { passive: true });
 
+    // Duplicate handlers with clearInterval guard (legacy pattern)
     window.addEventListener("mouseup", () => {
       if (!this.isDragging) return;
       this.isDragging = false;
@@ -93,6 +90,7 @@ export class CompareSlider {
     });
   }
 
+  // Animate the compositor wave amplitude via a proxy object for GSAP interpolation
   animateAmplitude(target) {
     gsap.killTweensOf(this.proxy);
     this.proxy = { value: this.experience.renderer.amplitude.value };
@@ -117,6 +115,8 @@ export class CompareSlider {
       });
     }
   }
+
+  // Update slider position — clamps to [0, 1], sets CSS var and compositor uniform
   updateSlider(clientX) {
     const normalized = clientX / this.experience.sizes.width;
     const clamped = Math.max(0.0, Math.min(1, normalized));
@@ -127,9 +127,6 @@ export class CompareSlider {
     this.element.style.left = `${clamped * 100}%`;
     this.experience.renderer.sliderX.value = clamped;
 
-    document.documentElement.style.setProperty(
-      "--slider-x",
-      `${clamped * 100}%`,
-    );
+    document.documentElement.style.setProperty("--slider-x", `${clamped * 100}%`);
   }
 }
